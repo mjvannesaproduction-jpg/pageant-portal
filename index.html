@@ -4,18 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worldwide Pageant Votings | Sign Up</title>
+<title>Worldwide Pageant Votings</title>
 
 <link href="https://fonts.cdnfonts.com/css/glacial-indifference" rel="stylesheet">
 
 <style>
-:root {
-    --black: #050505;
-    --white: #ffffff;
-    --gray: #999999;
-    --border: rgba(255,255,255,.14);
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -24,14 +17,9 @@
 
 body {
     min-height: 100vh;
-    background: var(--black);
-    color: var(--white);
+    background: #050505;
+    color: white;
     font-family: 'Glacial Indifference', sans-serif;
-    overflow-x: hidden;
-}
-
-button, input {
-    font-family: inherit;
 }
 
 body::before {
@@ -43,6 +31,10 @@ body::before {
         radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.15), transparent 50%),
         radial-gradient(ellipse at 0% 100%, rgba(255,255,255,.07), transparent 40%),
         radial-gradient(ellipse at 100% 80%, rgba(255,255,255,.05), transparent 40%);
+}
+
+button, input {
+    font-family: inherit;
 }
 
 .page {
@@ -73,20 +65,16 @@ body::before {
     padding: 42px;
     position: relative;
     overflow: hidden;
-
     border: 1px solid rgba(255,255,255,.19);
     border-radius: 32px;
-
     background: linear-gradient(
         145deg,
         rgba(255,255,255,.12),
         rgba(255,255,255,.025) 55%,
         rgba(255,255,255,.07)
     );
-
     backdrop-filter: blur(35px);
     -webkit-backdrop-filter: blur(35px);
-
     box-shadow:
         0 30px 100px rgba(0,0,0,.65),
         0 0 55px rgba(255,255,255,.06),
@@ -100,12 +88,7 @@ body::before {
     left: 12%;
     right: 12%;
     height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        white,
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, white, transparent);
 }
 
 .brand {
@@ -113,7 +96,7 @@ body::before {
     font-size: 11px;
     letter-spacing: 3px;
     font-weight: 400;
-    color: #eeeeee;
+    color: #eee;
 }
 
 .heading {
@@ -133,6 +116,7 @@ body::before {
     font-size: 13px;
     margin-top: 12px;
     line-height: 1.8;
+    font-style: italic;
 }
 
 .form {
@@ -152,14 +136,11 @@ body::before {
     width: 100%;
     height: 54px;
     padding: 0 17px;
-
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 15px;
-
     outline: none;
     color: white;
     background: rgba(0,0,0,.4);
-
     font-size: 13px;
     transition: .3s;
 }
@@ -179,19 +160,14 @@ body::before {
     width: 100%;
     height: 55px;
     margin-top: 8px;
-
     border: none;
     border-radius: 30px;
-
     background: white;
     color: black;
-
     font-size: 14px;
     font-weight: 400;
-
     cursor: pointer;
     transition: .3s;
-
     box-shadow: 0 5px 25px rgba(255,255,255,.12);
 }
 
@@ -210,36 +186,6 @@ body::before {
     color: #777;
     font-size: 10px;
     line-height: 2;
-}
-
-.footer i {
-    color: #aaa;
-}
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translate(-50%, 20px);
-
-    padding: 14px 22px;
-    border-radius: 30px;
-    border: 1px solid var(--border);
-
-    background: rgba(30,30,30,.95);
-    color: white;
-    font-size: 12px;
-
-    opacity: 0;
-    pointer-events: none;
-    transition: .3s;
-    z-index: 10;
-    white-space: nowrap;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
 }
 
 @media(max-width: 480px) {
@@ -267,7 +213,6 @@ body::before {
 <body>
 
 <main class="page">
-
     <section class="signup-container">
 
         <div class="brand">
@@ -277,8 +222,7 @@ body::before {
         <div class="heading">
             <h1>Sign Up.</h1>
             <p>
-                Join the worldwide pageant community.<br>
-                Create your account to get started.
+                Create your account and become part of our worldwide pageant community.
             </p>
         </div>
 
@@ -286,33 +230,21 @@ body::before {
 
             <div class="field">
                 <label>Email Address</label>
-                <input
-                    type="email"
-                    name="email"
+                <input type="email" name="email"
                     placeholder="Enter your email address"
-                    autocomplete="email"
-                    required
-                >
+                    autocomplete="email" required>
             </div>
 
             <div class="field">
                 <label>Discord Username</label>
-                <input
-                    type="text"
-                    name="discord"
-                    placeholder="Enter your Discord username"
-                    required
-                >
+                <input type="text" name="discord"
+                    placeholder="Enter your Discord username" required>
             </div>
 
             <div class="field">
                 <label>Roblox Username</label>
-                <input
-                    type="text"
-                    name="roblox"
-                    placeholder="Enter your Roblox username"
-                    required
-                >
+                <input type="text" name="roblox"
+                    placeholder="Enter your Roblox username" required>
             </div>
 
             <button class="submit-button" type="submit">
@@ -322,45 +254,19 @@ body::before {
         </form>
 
         <div class="footer">
-            WORLDWIDE PAGEANT VOTINGS · V.0.0.1<br>
-            <i>Made by, Fushianggg</i>
+            WORLDWIDE PAGEANT VOTINGS · V.0.0.1
         </div>
 
     </section>
-
 </main>
 
-<div class="toast" id="toast"></div>
-
 <script>
-const form = document.getElementById("signupForm");
-const toast = document.getElementById("toast");
-
-function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 3000);
-}
-
-form.addEventListener("submit", function(event) {
+document.getElementById("signupForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    if (!form.reportValidity()) return;
+    if (!this.reportValidity()) return;
 
-    const formData = new FormData(form);
-
-    const account = {
-        email: formData.get("email"),
-        discord: formData.get("discord"),
-        roblox: formData.get("roblox")
-    };
-
-    console.log("Sign up information:", account);
-
-    showToast("Information received! Registration backend needed.");
+    alert("Registration backend needed.");
 });
 </script>
 
