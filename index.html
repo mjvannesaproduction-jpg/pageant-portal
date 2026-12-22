@@ -4,16 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worldwide Pageant Votings</title>
+<title>Worldwide Pageant Votings | Sign Up</title>
 
 <link href="https://fonts.cdnfonts.com/css/glacial-indifference" rel="stylesheet">
 
 <style>
 :root {
     --black: #050505;
-    --white: #fff;
-    --gray: #999;
-    --border: rgba(255,255,255,.13);
+    --white: #ffffff;
+    --gray: #999999;
+    --border: rgba(255,255,255,.14);
 }
 
 * {
@@ -25,62 +25,40 @@
 body {
     min-height: 100vh;
     background: var(--black);
-    color: white;
+    color: var(--white);
     font-family: 'Glacial Indifference', sans-serif;
     overflow-x: hidden;
+}
+
+button, input {
+    font-family: inherit;
 }
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -2;
-    pointer-events: none;
+    z-index: -1;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.19), transparent 43%),
-        radial-gradient(ellipse at 0% 55%, rgba(255,255,255,.07), transparent 35%),
-        radial-gradient(ellipse at 100% 85%, rgba(255,255,255,.06), transparent 35%);
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.15), transparent 50%),
+        radial-gradient(ellipse at 0% 100%, rgba(255,255,255,.07), transparent 40%),
+        radial-gradient(ellipse at 100% 80%, rgba(255,255,255,.05), transparent 40%);
 }
 
-button, input {
-    font: inherit;
-}
-
-button, a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-button {
-    cursor: pointer;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* APP */
-
-.app {
+.page {
     min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    animation: fadeIn .9s ease;
 }
 
-.screen {
-    display: none;
-    min-height: 100vh;
-    opacity: 0;
-}
-
-.screen.active {
-    display: block;
-    animation: screenFade .65s ease forwards;
-}
-
-@keyframes screenFade {
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(12px);
-        filter: blur(5px);
+        transform: translateY(15px);
+        filter: blur(6px);
     }
     to {
         opacity: 1;
@@ -89,408 +67,174 @@ a {
     }
 }
 
-/* AUTH */
-
-.auth-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 18px;
-}
-
-.auth-wrapper {
-    width: min(450px, 100%);
+.signup-container {
+    width: 100%;
+    max-width: 440px;
     padding: 42px;
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 32px;
-    background: linear-gradient(145deg,
-        rgba(255,255,255,.12),
-        rgba(255,255,255,.025) 55%,
-        rgba(255,255,255,.055));
-    box-shadow:
-        0 30px 100px rgba(0,0,0,.7),
-        0 0 65px rgba(255,255,255,.075),
-        inset 0 1px 1px rgba(255,255,255,.23);
-    backdrop-filter: blur(35px);
     position: relative;
     overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 32px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.12),
+        rgba(255,255,255,.025) 55%,
+        rgba(255,255,255,.07)
+    );
+
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.65),
+        0 0 55px rgba(255,255,255,.06),
+        inset 0 1px 1px rgba(255,255,255,.23);
 }
 
-.auth-wrapper::before {
+.signup-container::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 10%;
-    right: 10%;
+    left: 12%;
+    right: 12%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, white, transparent);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        white,
+        transparent
+    );
 }
 
-.auth-brand {
+.brand {
+    text-align: center;
     font-size: 11px;
-    font-weight: bold;
     letter-spacing: 3px;
-    text-align: center;
-}
-
-.auth-heading {
-    text-align: center;
-    margin-top: 43px;
-}
-
-.auth-heading h1 {
-    font-size: 43px;
     font-weight: 400;
-    letter-spacing: -1px;
+    color: #eeeeee;
 }
 
-.auth-heading p {
-    color: #aaa;
+.heading {
+    text-align: center;
+    margin-top: 48px;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 45px;
+    font-weight: 400;
+    letter-spacing: -1.5px;
+}
+
+.heading p {
+    color: #999;
     font-size: 13px;
-    margin-top: 10px;
-    line-height: 1.7;
+    margin-top: 12px;
+    line-height: 1.8;
 }
 
-.auth-tabs {
-    display: flex;
-    padding: 5px;
-    gap: 5px;
-    border-radius: 30px;
-    background: rgba(0,0,0,.48);
-    border: 1px solid var(--border);
-    margin: 32px 0 25px;
-}
-
-.auth-tab {
-    flex: 1;
-    padding: 12px;
-    color: #888;
-    background: transparent;
-    border: 0;
-    border-radius: 25px;
-    font-size: 12px;
-    transition: .3s;
-}
-
-.auth-tab.active {
-    color: black;
-    background: white;
-    box-shadow: 0 3px 20px rgba(255,255,255,.17);
-}
-
-.auth-form {
-    display: none;
-}
-
-.auth-form.active {
+.form {
     display: flex;
     flex-direction: column;
-    gap: 17px;
-    animation: screenFade .4s ease;
+    gap: 21px;
 }
 
 .field label {
     display: block;
-    color: #bbb;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 9px;
+    color: #bdbdbd;
+    font-size: 12px;
+    margin-bottom: 10px;
 }
 
 .field input {
     width: 100%;
-    padding: 16px;
+    height: 54px;
+    padding: 0 17px;
+
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 15px;
+
     outline: none;
     color: white;
-    background: rgba(0,0,0,.45);
+    background: rgba(0,0,0,.4);
+
     font-size: 13px;
     transition: .3s;
-}
-
-.field input:focus {
-    border-color: white;
-    box-shadow: 0 0 25px rgba(255,255,255,.09);
 }
 
 .field input::placeholder {
-    color: #666;
-}
-
-.main-button {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 30px;
-    color: black;
-    background: white;
-    font-weight: bold;
-    font-size: 12px;
-    transition: .3s;
-    box-shadow: 0 5px 25px rgba(255,255,255,.12);
-}
-
-.main-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 35px rgba(255,255,255,.27);
-}
-
-.auth-note {
     color: #777;
-    font-size: 10px;
-    text-align: center;
-    line-height: 1.7;
-    margin-top: 22px;
-}
-
-/* MAIN NAVIGATION */
-
-.navbar {
-    width: min(1180px, 91%);
-    height: 85px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-}
-
-.brand {
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-.nav-link {
-    color: #999;
-    border: 0;
-    background: transparent;
-    font-size: 12px;
-    transition: .25s;
-}
-
-.nav-link:hover,
-.nav-link.selected {
-    color: white;
-}
-
-.nav-signout {
-    border: 1px solid var(--border);
-    padding: 10px 17px;
-    border-radius: 25px;
-}
-
-/* PAGE CONTENT */
-
-.page-content {
-    width: min(1180px, 91%);
-    margin: auto;
-}
-
-.page {
-    display: none;
-    min-height: calc(100vh - 150px);
-    padding: 90px 0;
-}
-
-.page.active {
-    display: block;
-    animation: screenFade .55s ease;
-}
-
-.eyebrow {
-    font-size: 10px;
-    color: #999;
-    letter-spacing: 3px;
-    margin-bottom: 23px;
-    text-transform: uppercase;
-}
-
-.hero {
-    min-height: 580px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-}
-
-.hero h1 {
-    font-size: clamp(55px, 8vw, 100px);
-    line-height: 1.02;
-    font-weight: 400;
-    letter-spacing: -3px;
-}
-
-.hero h1 span {
-    color: #aaa;
     font-style: italic;
 }
 
-.hero p {
-    max-width: 460px;
-    color: #aaa;
-    font-size: 14px;
-    line-height: 1.9;
-    margin-top: 25px;
+.field input:focus {
+    border-color: rgba(255,255,255,.7);
+    background: rgba(255,255,255,.045);
+    box-shadow: 0 0 22px rgba(255,255,255,.07);
 }
 
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 13px;
-    margin-top: 32px;
-}
+.submit-button {
+    width: 100%;
+    height: 55px;
+    margin-top: 8px;
 
-.action-button {
-    border: 1px solid rgba(255,255,255,.3);
+    border: none;
     border-radius: 30px;
-    padding: 14px 23px;
-    font-size: 12px;
-    background: transparent;
-    color: white;
-    transition: .3s;
-}
 
-.action-button.primary {
     background: white;
     color: black;
-    border-color: white;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    cursor: pointer;
+    transition: .3s;
+
+    box-shadow: 0 5px 25px rgba(255,255,255,.12);
 }
 
-.action-button:hover {
+.submit-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 30px rgba(255,255,255,.17);
+    box-shadow: 0 8px 35px rgba(255,255,255,.22);
+}
+
+.submit-button:active {
+    transform: scale(.98);
 }
 
 .footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 25px 0;
-    border-top: 1px solid var(--border);
+    margin-top: 32px;
+    text-align: center;
     color: #777;
     font-size: 10px;
+    line-height: 2;
 }
 
-/* VOTING PAGE */
-
-.page-title {
-    font-size: clamp(40px, 6vw, 65px);
-    font-weight: 400;
-    margin-bottom: 12px;
+.footer i {
+    color: #aaa;
 }
-
-.page-description {
-    color: #999;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 35px;
-}
-
-.glass-panel {
-    padding: 25px;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 30px;
-    background: linear-gradient(145deg,
-        rgba(255,255,255,.10),
-        rgba(255,255,255,.02));
-    box-shadow:
-        0 25px 80px rgba(0,0,0,.5),
-        0 0 40px rgba(255,255,255,.045),
-        inset 0 1px 1px rgba(255,255,255,.2);
-    backdrop-filter: blur(25px);
-}
-
-.delegate-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.delegate-card {
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 23px;
-    background: rgba(0,0,0,.45);
-    transition: .3s;
-}
-
-.delegate-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(255,255,255,.45);
-    box-shadow: 0 15px 40px rgba(255,255,255,.08);
-}
-
-.delegate-photo {
-    height: 220px;
-    display: grid;
-    place-items: center;
-    font-size: 65px;
-    background:
-        radial-gradient(circle at 50% 35%, rgba(255,255,255,.2), transparent 45%),
-        linear-gradient(145deg,#292929,#080808);
-}
-
-.delegate-info {
-    padding: 20px;
-}
-
-.country {
-    color: #999;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.delegate-name {
-    font-size: 23px;
-    margin: 8px 0 17px;
-}
-
-.vote-button {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 30px;
-    background: white;
-    color: black;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.vote-count {
-    color: #888;
-    font-size: 10px;
-    margin-top: 12px;
-}
-
-/* TOAST */
 
 .toast {
     position: fixed;
-    left: 50%;
     bottom: 25px;
+    left: 50%;
     transform: translate(-50%, 20px);
+
     padding: 14px 22px;
-    background: rgba(35,35,35,.95);
-    border: 1px solid var(--border);
     border-radius: 30px;
+    border: 1px solid var(--border);
+
+    background: rgba(30,30,30,.95);
     color: white;
     font-size: 12px;
+
     opacity: 0;
     pointer-events: none;
     transition: .3s;
     z-index: 10;
-    box-shadow: 0 10px 35px rgba(255,255,255,.1);
+    white-space: nowrap;
 }
 
 .toast.show {
@@ -498,375 +242,126 @@ a {
     transform: translate(-50%, 0);
 }
 
-/* MOBILE */
-
-@media(max-width: 750px) {
-    .auth-wrapper {
-        padding: 30px 22px;
+@media(max-width: 480px) {
+    .signup-container {
+        padding: 32px 23px;
+        border-radius: 27px;
     }
 
-    .navbar {
-        height: 75px;
+    .heading {
+        margin-top: 38px;
+    }
+
+    .heading h1 {
+        font-size: 39px;
     }
 
     .brand {
         font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-
-    .nav-link {
-        font-size: 10px;
-    }
-
-    .nav-signout {
-        padding: 8px 11px;
-    }
-
-    .page {
-        padding: 65px 0;
-    }
-
-    .hero {
-        min-height: 550px;
-    }
-
-    .hero h1 {
-        letter-spacing: -1.5px;
-    }
-
-    .delegate-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .glass-panel {
-        padding: 14px;
-    }
-
-    .footer {
-        flex-direction: column;
-    }
-}
-
-@media(max-width: 480px) {
-    .delegate-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .delegate-photo {
-        height: 250px;
-    }
-
-    .nav-links {
-        gap: 9px;
-    }
-
-    .nav-link {
-        font-size: 9px;
-    }
-
-    .hero h1 {
-        font-size: 53px;
+        letter-spacing: 2px;
     }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
-<!-- FIRST SCREEN: SIGN UP / LOG IN -->
+<main class="page">
 
-<section class="screen active" id="authScreen">
-    <div class="auth-screen">
-        <div class="auth-wrapper">
+    <section class="signup-container">
 
-            <div class="auth-brand">
-                WORLDWIDE PAGEANT VOTINGS
-            </div>
-
-            <div class="auth-heading">
-                <h1 id="authTitle">Join the world.</h1>
-                <p id="authDescription">
-                    Create your account and become part of our worldwide pageant community.
-                </p>
-            </div>
-
-            <div class="auth-tabs">
-                <button class="auth-tab active" id="signupTab" onclick="switchAuth('signup')">
-                    Sign Up
-                </button>
-                <button class="auth-tab" id="loginTab" onclick="switchAuth('login')">
-                    Log In
-                </button>
-            </div>
-
-            <form class="auth-form active" id="signupForm">
-                <div class="field">
-                    <label>Email Address</label>
-                    <input type="email" name="email" placeholder="Your email address" required>
-                </div>
-
-                <div class="field">
-                    <label>Discord Username</label>
-                    <input type="text" name="discord" placeholder="Your Discord username" required>
-                </div>
-
-                <div class="field">
-                    <label>Roblox Username</label>
-                    <input type="text" name="roblox" placeholder="Your Roblox username" required>
-                </div>
-
-                <div class="field">
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="Create a password" minlength="8" required>
-                </div>
-
-                <button class="main-button" type="submit">Create Account →</button>
-            </form>
-
-            <form class="auth-form" id="loginForm">
-                <div class="field">
-                    <label>Email Address</label>
-                    <input type="email" name="email" placeholder="Your registered email" required>
-                </div>
-
-                <div class="field">
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="Your password" required>
-                </div>
-
-                <button class="main-button" type="submit">Log In →</button>
-            </form>
-
-            <p class="auth-note">
-                WORLDWIDE PAGEANT VOTINGS · V.0.0.1<br>
-                <i>Made by, Fushianggg</i>
-            </p>
-
-        </div>
-    </div>
-</section>
-
-<!-- MAIN WEBSITE -->
-
-<section class="screen" id="mainScreen">
-
-    <header class="navbar">
-        <a class="brand" href="#" onclick="showPage('home');return false;">
+        <div class="brand">
             WORLDWIDE PAGEANT VOTINGS
-        </a>
+        </div>
 
-        <nav class="nav-links">
-            <button class="nav-link selected" data-page="home" onclick="showPage('home')">Home</button>
-            <button class="nav-link" data-page="voting" onclick="showPage('voting')">Voting</button>
-            <button class="nav-link nav-signout" onclick="logout()">Log Out</button>
-        </nav>
-    </header>
-
-    <main class="page-content">
-
-        <!-- HOME SLIDE -->
-        <section class="page active" id="homePage">
-            <div class="hero">
-                <div class="eyebrow">The world stage · 2026</div>
-
-                <h1>
-                    Where the world<br>
-                    <span>chooses its stars.</span>
-                </h1>
-
-                <p>
-                    A worldwide platform celebrating beauty, confidence,
-                    talent, and excellence. Discover pageants, support your
-                    favorite delegates, and be part of the experience.
-                </p>
-
-                <div class="hero-actions">
-                    <button class="action-button primary" onclick="showPage('voting')">
-                        Explore Voting →
-                    </button>
-
-                    <button class="action-button" onclick="showToast('Welcome to Worldwide Pageant Votings!')">
-                        Discover More
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- VOTING SLIDE -->
-        <section class="page" id="votingPage">
-            <div class="eyebrow">02 / The voting experience</div>
-
-            <h1 class="page-title">The People's Choice.</h1>
-
-            <p class="page-description">
-                Support your favorite delegates and make your voice count.
+        <div class="heading">
+            <h1>Sign Up.</h1>
+            <p>
+                Join the worldwide pageant community.<br>
+                Create your account to get started.
             </p>
+        </div>
 
-            <div class="glass-panel">
-                <div class="delegate-grid">
+        <form class="form" id="signupForm">
 
-                    <article class="delegate-card">
-                        <div class="delegate-photo">PH</div>
-                        <div class="delegate-info">
-                            <div class="country">Philippines</div>
-                            <div class="delegate-name">Delegate One</div>
-                            <button class="vote-button" onclick="vote(this,'Philippines')">Vote Now</button>
-                            <div class="vote-count">Demo votes: <span id="Philippines">0</span></div>
-                        </div>
-                    </article>
-
-                    <article class="delegate-card">
-                        <div class="delegate-photo">TH</div>
-                        <div class="delegate-info">
-                            <div class="country">Thailand</div>
-                            <div class="delegate-name">Delegate Two</div>
-                            <button class="vote-button" onclick="vote(this,'Thailand')">Vote Now</button>
-                            <div class="vote-count">Demo votes: <span id="Thailand">0</span></div>
-                        </div>
-                    </article>
-
-                    <article class="delegate-card">
-                        <div class="delegate-photo">BR</div>
-                        <div class="delegate-info">
-                            <div class="country">Brazil</div>
-                            <div class="delegate-name">Delegate Three</div>
-                            <button class="vote-button" onclick="vote(this,'Brazil')">Vote Now</button>
-                            <div class="vote-count">Demo votes: <span id="Brazil">0</span></div>
-                        </div>
-                    </article>
-
-                </div>
+            <div class="field">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
             </div>
 
-            <button class="action-button" style="margin-top:25px" onclick="showPage('home')">
-                ← Back to Home
+            <div class="field">
+                <label>Discord Username</label>
+                <input
+                    type="text"
+                    name="discord"
+                    placeholder="Enter your Discord username"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label>Roblox Username</label>
+                <input
+                    type="text"
+                    name="roblox"
+                    placeholder="Enter your Roblox username"
+                    required
+                >
+            </div>
+
+            <button class="submit-button" type="submit">
+                Continue →
             </button>
-        </section>
 
-    </main>
+        </form>
 
-    <footer class="page-content footer">
-        <span>© 2026 Worldwide Pageant Votings.</span>
-        <span><i>Made by, Fushianggg</i></span>
-        <span>V.0.0.1</span>
-    </footer>
+        <div class="footer">
+            WORLDWIDE PAGEANT VOTINGS · V.0.0.1<br>
+            <i>Made by, Fushianggg</i>
+        </div>
 
-</section>
+    </section>
+
+</main>
 
 <div class="toast" id="toast"></div>
-</div>
 
 <script>
+const form = document.getElementById("signupForm");
 const toast = document.getElementById("toast");
 
 function showToast(message) {
     toast.textContent = message;
     toast.classList.add("show");
 
-    setTimeout(() => toast.classList.remove("show"), 3000);
-}
-
-// SCREEN TRANSITIONS
-
-function activateScreen(id) {
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
-
-    document.getElementById(id).classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function showPage(page) {
-    document.querySelectorAll(".page").forEach(section => {
-        section.classList.remove("active");
-    });
-
-    document.getElementById(page + "Page").classList.add("active");
-
-    document.querySelectorAll(".nav-link[data-page]").forEach(link => {
-        link.classList.toggle("selected", link.dataset.page === page);
-    });
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// SIGN UP / LOG IN TABS
-
-function switchAuth(type) {
-    const signup = type === "signup";
-
-    document.getElementById("signupTab").classList.toggle("active", signup);
-    document.getElementById("loginTab").classList.toggle("active", !signup);
-
-    document.getElementById("signupForm").classList.toggle("active", signup);
-    document.getElementById("loginForm").classList.toggle("active", !signup);
-
-    document.getElementById("authTitle").textContent =
-        signup ? "Join the world." : "Welcome back.";
-
-    document.getElementById("authDescription").textContent =
-        signup
-        ? "Create your account and become part of our worldwide pageant community."
-        : "Log in to continue your worldwide pageant experience.";
-}
-
-// AUTHENTICATION PLACEHOLDER
-// Connect a real authentication backend before publishing.
-
-document.getElementById("signupForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (!this.reportValidity()) return;
-
-    showToast("Account registration needs a connected backend.");
-});
-
-document.getElementById("loginForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (!this.reportValidity()) return;
-
-    showToast("Login needs a connected authentication backend.");
-});
-
-function logout() {
-    activateScreen("authScreen");
-    switchAuth("login");
-}
-
-// DEMO VOTING ONLY
-
-let lastVote = 0;
-
-function vote(button, country) {
-    const now = Date.now();
-
-    if (now - lastVote < 3000) {
-        showToast("Please wait before voting again.");
-        return;
-    }
-
-    lastVote = now;
-
-    const count = document.getElementById(country);
-    count.textContent = Number(count.textContent) + 1;
-
-    button.textContent = "Voted";
-    button.disabled = true;
-
-    showToast("Your demo vote has been recorded!");
-
     setTimeout(() => {
-        button.textContent = "Vote Now";
-        button.disabled = false;
+        toast.classList.remove("show");
     }, 3000);
 }
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+
+    const account = {
+        email: formData.get("email"),
+        discord: formData.get("discord"),
+        roblox: formData.get("roblox")
+    };
+
+    console.log("Sign up information:", account);
+
+    showToast("Information received! Registration backend needed.");
+});
 </script>
 
 </body>
