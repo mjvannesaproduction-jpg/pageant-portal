@@ -4,16 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worldwide Pageant Votings</title>
+<title>Worldwide Pageant Votings | Sign Up</title>
 
 <link href="https://fonts.cdnfonts.com/css/glacial-indifference" rel="stylesheet">
 
 <style>
 :root {
     --black: #050505;
-    --white: #fff;
-    --gray: #999;
-    --border: rgba(255,255,255,.13);
+    --white: #ffffff;
+    --gray: #999999;
+    --border: rgba(255,255,255,.14);
 }
 
 * {
@@ -25,50 +25,40 @@
 body {
     min-height: 100vh;
     background: var(--black);
-    color: white;
+    color: var(--white);
     font-family: 'Glacial Indifference', sans-serif;
     overflow-x: hidden;
+}
+
+button, input {
+    font-family: inherit;
 }
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -2;
-    pointer-events: none;
+    z-index: -1;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.19), transparent 43%),
-        radial-gradient(ellipse at 0% 55%, rgba(255,255,255,.07), transparent 35%),
-        radial-gradient(ellipse at 100% 85%, rgba(255,255,255,.06), transparent 35%);
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.15), transparent 50%),
+        radial-gradient(ellipse at 0% 100%, rgba(255,255,255,.07), transparent 40%),
+        radial-gradient(ellipse at 100% 80%, rgba(255,255,255,.05), transparent 40%);
 }
 
-button, input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* SCREEN */
-
-.screen {
-    display: none;
+.page {
     min-height: 100vh;
-    opacity: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    animation: fadeIn .9s ease;
 }
 
-.screen.active {
-    display: block;
-    animation: screenFade .65s ease forwards;
-}
-
-@keyframes screenFade {
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(12px);
-        filter: blur(5px);
+        transform: translateY(15px);
+        filter: blur(6px);
     }
     to {
         opacity: 1;
@@ -77,200 +67,171 @@ button {
     }
 }
 
-/* AUTHENTICATION */
-
-.auth-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 18px;
-}
-
-.auth-wrapper {
-    width: min(450px, 100%);
+.signup-container {
+    width: 100%;
+    max-width: 440px;
     padding: 42px;
-    border: 1px solid rgba(255,255,255,.17);
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(255,255,255,.19);
     border-radius: 32px;
 
     background: linear-gradient(
         145deg,
         rgba(255,255,255,.12),
         rgba(255,255,255,.025) 55%,
-        rgba(255,255,255,.055)
+        rgba(255,255,255,.07)
     );
-
-    box-shadow:
-        0 30px 100px rgba(0,0,0,.7),
-        0 0 65px rgba(255,255,255,.075),
-        inset 0 1px 1px rgba(255,255,255,.23);
 
     backdrop-filter: blur(35px);
     -webkit-backdrop-filter: blur(35px);
 
-    position: relative;
-    overflow: hidden;
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.65),
+        0 0 55px rgba(255,255,255,.06),
+        inset 0 1px 1px rgba(255,255,255,.23);
 }
 
-.auth-wrapper::before {
+.signup-container::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 10%;
-    right: 10%;
+    left: 12%;
+    right: 12%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, white, transparent);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        white,
+        transparent
+    );
 }
 
-.auth-brand {
+.brand {
+    text-align: center;
     font-size: 11px;
-    font-weight: 400;
     letter-spacing: 3px;
-    text-align: center;
-}
-
-.auth-heading {
-    text-align: center;
-    margin-top: 43px;
-}
-
-.auth-heading h1 {
-    font-size: 43px;
     font-weight: 400;
-    letter-spacing: -1px;
+    color: #eeeeee;
 }
 
-.auth-heading p {
-    color: #aaa;
+.heading {
+    text-align: center;
+    margin-top: 48px;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 45px;
+    font-weight: 400;
+    letter-spacing: -1.5px;
+}
+
+.heading p {
+    color: #999;
     font-size: 13px;
-    margin-top: 10px;
-    line-height: 1.7;
+    margin-top: 12px;
+    line-height: 1.8;
     font-style: italic;
 }
 
-/* AUTH TABS */
-
-.auth-tabs {
-    display: flex;
-    padding: 5px;
-    gap: 5px;
-    border-radius: 30px;
-    background: rgba(0,0,0,.48);
-    border: 1px solid var(--border);
-    margin: 32px 0 25px;
-}
-
-.auth-tab {
-    flex: 1;
-    padding: 12px;
-    color: #888;
-    background: transparent;
-    border: 0;
-    border-radius: 25px;
-    font-size: 12px;
-    transition: .3s;
-}
-
-.auth-tab.active {
-    color: black;
-    background: white;
-    box-shadow: 0 3px 20px rgba(255,255,255,.17);
-}
-
-/* FORMS */
-
-.auth-form {
-    display: none;
-}
-
-.auth-form.active {
+.form {
     display: flex;
     flex-direction: column;
-    gap: 17px;
-    animation: screenFade .4s ease;
+    gap: 21px;
 }
 
 .field label {
     display: block;
-    color: #bbb;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 9px;
+    color: #bdbdbd;
+    font-size: 12px;
+    margin-bottom: 10px;
 }
 
 .field input {
     width: 100%;
-    padding: 16px;
+    height: 54px;
+    padding: 0 17px;
+
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 15px;
+
     outline: none;
     color: white;
-    background: rgba(0,0,0,.45);
+    background: rgba(0,0,0,.4);
+
     font-size: 13px;
     transition: .3s;
-}
-
-.field input:focus {
-    border-color: white;
-    box-shadow: 0 0 25px rgba(255,255,255,.09);
 }
 
 .field input::placeholder {
-    color: #666;
+    color: #777;
     font-style: italic;
 }
 
-.main-button {
+.field input:focus {
+    border-color: rgba(255,255,255,.7);
+    background: rgba(255,255,255,.045);
+    box-shadow: 0 0 22px rgba(255,255,255,.07);
+}
+
+.submit-button {
     width: 100%;
-    padding: 16px;
+    height: 55px;
+    margin-top: 8px;
+
     border: none;
     border-radius: 30px;
-    color: black;
+
     background: white;
+    color: black;
+
+    font-size: 14px;
     font-weight: 400;
-    font-size: 13px;
+
+    cursor: pointer;
     transition: .3s;
+
     box-shadow: 0 5px 25px rgba(255,255,255,.12);
 }
 
-.main-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 35px rgba(255,255,255,.27);
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(255,255,255,.22);
 }
 
-.main-button:active {
+.submit-button:active {
     transform: scale(.98);
 }
 
-/* FOOTER */
-
-.auth-note {
+.footer {
+    margin-top: 32px;
+    text-align: center;
     color: #777;
     font-size: 10px;
-    text-align: center;
-    line-height: 1.7;
-    margin-top: 22px;
+    line-height: 2;
 }
-
-/* TOAST */
 
 .toast {
     position: fixed;
-    left: 50%;
     bottom: 25px;
+    left: 50%;
     transform: translate(-50%, 20px);
+
     padding: 14px 22px;
-    background: rgba(35,35,35,.95);
-    border: 1px solid var(--border);
     border-radius: 30px;
+    border: 1px solid var(--border);
+
+    background: rgba(30,30,30,.95);
     color: white;
     font-size: 12px;
+
     opacity: 0;
     pointer-events: none;
     transition: .3s;
     z-index: 10;
-    box-shadow: 0 10px 35px rgba(255,255,255,.1);
+    white-space: nowrap;
 }
 
 .toast.show {
@@ -278,28 +239,21 @@ button {
     transform: translate(-50%, 0);
 }
 
-/* MOBILE */
-
-@media(max-width: 750px) {
-    .auth-wrapper {
-        padding: 30px 22px;
-    }
-}
-
 @media(max-width: 480px) {
-    .auth-wrapper {
+    .signup-container {
+        padding: 32px 23px;
         border-radius: 27px;
     }
 
-    .auth-heading {
+    .heading {
         margin-top: 38px;
     }
 
-    .auth-heading h1 {
+    .heading h1 {
         font-size: 39px;
     }
 
-    .auth-brand {
+    .brand {
         font-size: 9px;
         letter-spacing: 2px;
     }
@@ -309,208 +263,100 @@ button {
 
 <body>
 
-<div class="app">
+<main class="page">
 
-<section class="screen active" id="authScreen">
+    <section class="signup-container">
 
-    <div class="auth-screen">
-
-        <div class="auth-wrapper">
-
-            <div class="auth-brand">
-                WORLDWIDE PAGEANT VOTINGS
-            </div>
-
-            <div class="auth-heading">
-
-                <h1 id="authTitle">Join the world.</h1>
-
-                <p id="authDescription">
-                    <i>Create your account and become part of our worldwide pageant community.</i>
-                </p>
-
-            </div>
-
-            <div class="auth-tabs">
-
-                <button
-                    class="auth-tab active"
-                    id="signupTab"
-                    onclick="switchAuth('signup')">
-                    Sign Up
-                </button>
-
-                <button
-                    class="auth-tab"
-                    id="loginTab"
-                    onclick="switchAuth('login')">
-                    Log In
-                </button>
-
-            </div>
-
-            <!-- SIGN UP -->
-
-            <form class="auth-form active" id="signupForm">
-
-                <div class="field">
-                    <label>Email Address</label>
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Enter your email address"
-                        autocomplete="email"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Discord Username</label>
-                    <input
-                        type="text"
-                        name="discord"
-                        placeholder="Enter your Discord username"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Roblox Username</label>
-                    <input
-                        type="text"
-                        name="roblox"
-                        placeholder="Enter your Roblox username"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Create a password"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required>
-                </div>
-
-                <button class="main-button" type="submit">
-                    Create Account →
-                </button>
-
-            </form>
-
-            <!-- LOG IN -->
-
-            <form class="auth-form" id="loginForm">
-
-                <div class="field">
-                    <label>Email Address</label>
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Your registered email"
-                        autocomplete="email"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Your password"
-                        autocomplete="current-password"
-                        required>
-                </div>
-
-                <button class="main-button" type="submit">
-                    Log In →
-                </button>
-
-            </form>
-
-            <p class="auth-note">
-                WORLDWIDE PAGEANT VOTINGS · V.0.0.1
-            </p>
-
+        <div class="brand">
+            WORLDWIDE PAGEANT VOTINGS
         </div>
 
-    </div>
+        <div class="heading">
+            <h1>Sign Up.</h1>
+            <p>
+                Create your account and become part of our worldwide pageant community.
+            </p>
+        </div>
 
-</section>
+        <form class="form" id="signupForm">
+
+            <div class="field">
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label>Discord Username</label>
+                <input
+                    type="text"
+                    name="discord"
+                    placeholder="Enter your Discord username"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label>Roblox Username</label>
+                <input
+                    type="text"
+                    name="roblox"
+                    placeholder="Enter your Roblox username"
+                    required
+                >
+            </div>
+
+            <button class="submit-button" type="submit">
+                Continue →
+            </button>
+
+        </form>
+
+        <div class="footer">
+            WORLDWIDE PAGEANT VOTINGS · V.0.0.1
+        </div>
+
+    </section>
+
+</main>
 
 <div class="toast" id="toast"></div>
 
-</div>
-
 <script>
-
+const form = document.getElementById("signupForm");
 const toast = document.getElementById("toast");
 
 function showToast(message) {
-
     toast.textContent = message;
     toast.classList.add("show");
 
     setTimeout(() => {
         toast.classList.remove("show");
     }, 3000);
-
 }
 
-/* SIGN UP / LOG IN SWITCH */
-
-function switchAuth(type) {
-
-    const signup = type === "signup";
-
-    document.getElementById("signupTab")
-        .classList.toggle("active", signup);
-
-    document.getElementById("loginTab")
-        .classList.toggle("active", !signup);
-
-    document.getElementById("signupForm")
-        .classList.toggle("active", signup);
-
-    document.getElementById("loginForm")
-        .classList.toggle("active", !signup);
-
-    document.getElementById("authTitle").textContent =
-        signup ? "Join the world." : "Welcome back.";
-
-    document.getElementById("authDescription").innerHTML =
-        signup
-        ? "<i>Create your account and become part of our worldwide pageant community.</i>"
-        : "<i>Log in to continue your worldwide pageant experience.</i>";
-
-}
-
-/* SIGN UP SUBMISSION */
-
-document.getElementById("signupForm")
-.addEventListener("submit", function(event) {
-
+form.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    if (!this.reportValidity()) return;
+    if (!form.reportValidity()) return;
 
-    showToast("Registration requires a connected backend.");
+    const formData = new FormData(form);
 
+    const account = {
+        email: formData.get("email"),
+        discord: formData.get("discord"),
+        roblox: formData.get("roblox")
+    };
+
+    console.log("Sign up information:", account);
+
+    showToast("Information received! Registration backend needed.");
 });
-
-/* LOG IN SUBMISSION */
-
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    if (!this.reportValidity()) return;
-
-    showToast("Login requires a connected authentication backend.");
-
-});
-
 </script>
 
 </body>
