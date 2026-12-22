@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Worldwide Pageant Votings</title>
+<title>Giveaway Roulette</title>
 
 <link href="https://fonts.cdnfonts.com/css/glacial-indifference" rel="stylesheet">
 
@@ -50,257 +51,506 @@ button {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* FALLING STARS */
-
 #star-background {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
     overflow: hidden;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
 }
 
 .falling-star {
     position: absolute;
     top: -20px;
-    display: block;
-    width: 2px;
-    height: 2px;
     background: white;
     border-radius: 50%;
-    opacity: 0;
     box-shadow: 0 0 7px 2px rgba(255,255,255,.55);
     animation: starFall linear infinite;
 }
 
 @keyframes starFall {
     0% {
-        transform: translate3d(0, -20px, 0);
+        transform: translate(0,-20px);
         opacity: 0;
     }
-
-    10% {
-        opacity: .9;
-    }
-
-    85% {
-        opacity: .7;
-    }
-
+    10% { opacity: .9; }
+    85% { opacity: .7; }
     100% {
-        transform: translate3d(75px, 110vh, 0);
+        transform: translate(75px,110vh);
         opacity: 0;
     }
 }
 
-/* SCREEN */
-
-.screen {
-    display: none;
+.app {
+    width: 100%;
     min-height: 100vh;
-    opacity: 0;
-}
-
-.screen.active {
-    display: block;
-    animation: screenFade .65s ease forwards;
-}
-
-@keyframes screenFade {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-        filter: blur(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
-}
-
-/* AUTHENTICATION */
-
-.auth-screen {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 18px;
+    padding: 35px 20px 50px;
     position: relative;
     z-index: 1;
 }
 
-.auth-wrapper {
-    width: min(450px, 100%);
-    padding: 42px;
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 32px;
+.container {
+    width: min(1050px,100%);
+    margin: auto;
+}
 
+.glass {
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 28px;
     background: linear-gradient(
         145deg,
-        rgba(255,255,255,.12),
+        rgba(255,255,255,.11),
         rgba(255,255,255,.025) 55%,
         rgba(255,255,255,.055)
     );
-
     box-shadow:
-        0 30px 100px rgba(0,0,0,.7),
-        0 0 65px rgba(255,255,255,.075),
-        inset 0 1px 1px rgba(255,255,255,.23);
+        0 25px 80px rgba(0,0,0,.55),
+        0 0 45px rgba(255,255,255,.045),
+        inset 0 1px 1px rgba(255,255,255,.19);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+}
 
-    backdrop-filter: blur(35px);
-    -webkit-backdrop-filter: blur(35px);
+.header {
+    text-align: center;
+    margin: 30px 0 35px;
+}
 
+.header h1 {
+    font-size: clamp(34px,6vw,55px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+}
+
+.header p {
+    color: #999;
+    font-size: 13px;
+    margin-top: 9px;
+    font-style: italic;
+}
+
+.version {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: #aaa;
+    font-size: 10px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.panel {
+    padding: 28px;
+    min-width: 0;
     position: relative;
     overflow: hidden;
 }
 
-.auth-wrapper::before {
+.panel-title {
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.panel-description {
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.entry-form {
+    display: flex;
+    gap: 9px;
+    margin-top: 27px;
+}
+
+.entry-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    outline: none;
+    color: white;
+    background: rgba(0,0,0,.4);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.entry-form input:focus {
+    border-color: white;
+    box-shadow: 0 0 20px rgba(255,255,255,.08);
+}
+
+.entry-form input::placeholder {
+    color: #666;
+}
+
+.add-button {
+    border: none;
+    border-radius: 13px;
+    background: white;
+    color: black;
+    padding: 0 22px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.add-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255,255,255,.2);
+}
+
+.entry-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 26px 0 13px;
+}
+
+.entry-info span {
+    color: #999;
+    font-size: 12px;
+}
+
+.entry-count {
+    color: white !important;
+}
+
+.player-list {
+    height: 310px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.player-list::-webkit-scrollbar {
+    width: 3px;
+}
+
+.player-list::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 14px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    margin-bottom: 8px;
+    background: rgba(0,0,0,.25);
+    animation: screenFade .3s ease;
+}
+
+.player-name {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.player-number {
+    color: #777;
+    font-size: 11px;
+    margin-right: 10px;
+}
+
+.remove-button {
+    color: #999;
+    border: 0;
+    background: transparent;
+    font-size: 17px;
+    padding: 4px 8px;
+    transition: .2s;
+}
+
+.remove-button:hover {
+    color: white;
+    transform: scale(1.15);
+}
+
+.empty-state {
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    padding: 80px 10px;
+    font-style: italic;
+}
+
+.entry-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.secondary-button {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.04);
+    color: #aaa;
+    border-radius: 12px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.secondary-button:hover {
+    background: rgba(255,255,255,.12);
+    color: white;
+}
+
+/* ROULETTE */
+
+.roulette-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.roulette-display {
+    position: relative;
+    height: 205px;
+    margin-top: 28px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 19px;
+    background: rgba(0,0,0,.42);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.roulette-display::before,
+.roulette-display::after {
     content: "";
     position: absolute;
     top: 0;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, white, transparent);
+    bottom: 0;
+    width: 45px;
+    z-index: 2;
+    pointer-events: none;
 }
 
-.auth-heading {
-    text-align: center;
-    margin-top: 43px;
+.roulette-display::before {
+    left: 0;
+    background: linear-gradient(90deg,#111,transparent);
 }
 
-.auth-heading h1 {
-    font-size: 43px;
-    font-weight: 400;
-    letter-spacing: -1px;
+.roulette-display::after {
+    right: 0;
+    background: linear-gradient(270deg,#111,transparent);
 }
 
-.auth-heading p {
-    color: #aaa;
-    font-size: 13px;
-    margin-top: 10px;
-    line-height: 1.7;
-    font-style: italic;
-}
-
-/* AUTH TABS */
-
-.auth-tabs {
-    display: flex;
-    padding: 5px;
-    gap: 5px;
-    border-radius: 30px;
-    background: rgba(0,0,0,.48);
-    border: 1px solid var(--border);
-    margin: 32px 0 25px;
-}
-
-.auth-tab {
-    flex: 1;
-    padding: 12px;
-    color: #888;
-    background: transparent;
-    border: 0;
-    border-radius: 25px;
-    font-size: 12px;
-    transition: .3s;
-}
-
-.auth-tab.active {
-    color: black;
+.pointer {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
     background: white;
-    box-shadow: 0 3px 20px rgba(255,255,255,.17);
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px rgba(255,255,255,.5);
 }
 
-/* FORMS */
-
-.auth-form {
-    display: none;
+.pointer::before,
+.pointer::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
 }
 
-.auth-form.active {
+.pointer::before {
+    top: 0;
+    border-top: 11px solid white;
+}
+
+.pointer::after {
+    bottom: 0;
+    border-bottom: 11px solid white;
+}
+
+.roulette-track {
     display: flex;
-    flex-direction: column;
-    gap: 17px;
-    animation: screenFade .4s ease;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    padding: 0 30px;
+    transform: translateX(0);
+    will-change: transform;
 }
 
-.field label {
-    display: block;
-    color: #bbb;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 9px;
-}
-
-.field input {
-    width: 100%;
-    padding: 16px;
+.roulette-name {
+    min-width: 140px;
+    max-width: 180px;
+    padding: 20px 15px;
+    text-align: center;
+    background: rgba(255,255,255,.07);
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 15px;
-    outline: none;
-    color: white;
-    background: rgba(0,0,0,.45);
-    font-size: 13px;
-    transition: .3s;
+    font-size: 14px;
+    color: #ccc;
+    overflow-wrap: anywhere;
 }
 
-.field input:focus {
+.roulette-name.selected {
+    background: white;
+    color: black;
     border-color: white;
-    box-shadow: 0 0 25px rgba(255,255,255,.09);
+    box-shadow: 0 0 30px rgba(255,255,255,.3);
 }
 
-.field input::placeholder {
+.roulette-placeholder {
+    position: absolute;
+    width: 100%;
+    text-align: center;
     color: #666;
+    font-size: 13px;
     font-style: italic;
 }
 
-.main-button {
+.roulette-status {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 17px;
+    min-height: 18px;
+}
+
+.spin-button {
     width: 100%;
-    padding: 16px;
+    padding: 17px;
+    margin-top: 23px;
     border: none;
     border-radius: 30px;
-    color: black;
     background: white;
-    font-weight: 400;
-    font-size: 13px;
+    color: black;
+    font-size: 14px;
     transition: .3s;
     box-shadow: 0 5px 25px rgba(255,255,255,.12);
 }
 
-.main-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 35px rgba(255,255,255,.27);
+.spin-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255,255,255,.25);
 }
 
-.main-button:active {
-    transform: scale(.98);
+.spin-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
 }
 
-/* FOOTER */
+.reset-button {
+    margin-top: 10px;
+    padding: 13px;
+    width: 100%;
+    background: transparent;
+    color: #999;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 12px;
+    transition: .3s;
+}
 
-.auth-note {
-    color: #777;
-    font-size: 10px;
+.reset-button:hover {
+    color: white;
+    background: rgba(255,255,255,.07);
+}
+
+/* WINNER MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(15px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .4s;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.winner-box {
+    width: min(420px,100%);
+    padding: 45px 30px;
     text-align: center;
-    line-height: 1.7;
-    margin-top: 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,.2);
+    background: linear-gradient(145deg,#242424,#090909);
+    box-shadow: 0 25px 100px rgba(0,0,0,.8),
+                inset 0 1px rgba(255,255,255,.2);
+    transform: scale(.85);
+    transition: .4s;
 }
 
-/* TOAST */
+.modal.show .winner-box {
+    transform: scale(1);
+}
+
+.winner-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.winner-box h2 {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.winner-box p {
+    font-size: 12px;
+    color: #999;
+    margin-top: 10px;
+}
+
+.winner-name {
+    font-size: clamp(24px,6vw,36px);
+    margin: 27px 0;
+    padding: 20px 12px;
+    overflow-wrap: anywhere;
+    border-radius: 15px;
+    background: white;
+    color: black;
+    box-shadow: 0 0 35px rgba(255,255,255,.15);
+}
+
+.winner-close {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: black;
+    font-size: 13px;
+}
 
 .toast {
     position: fixed;
     left: 50%;
     bottom: 25px;
-    transform: translate(-50%, 20px);
-    padding: 14px 22px;
-    background: rgba(35,35,35,.95);
+    transform: translate(-50%,20px);
+    padding: 13px 22px;
+    background: rgba(35,35,35,.97);
     border: 1px solid var(--border);
     border-radius: 30px;
     color: white;
@@ -308,41 +558,80 @@ button {
     opacity: 0;
     pointer-events: none;
     transition: .3s;
-    z-index: 10;
-    box-shadow: 0 10px 35px rgba(255,255,255,.1);
+    z-index: 30;
+    text-align: center;
+    width: max-content;
+    max-width: calc(100% - 30px);
 }
 
 .toast.show {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%,0);
 }
 
-/* MOBILE */
-
-@media(max-width: 750px) {
-    .auth-wrapper {
-        padding: 30px 22px;
-    }
+.footer {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    margin-top: 30px;
+    font-style: italic;
 }
 
-@media(max-width: 480px) {
-    .auth-wrapper {
-        border-radius: 27px;
+@keyframes screenFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
     }
-
-    .auth-heading {
-        margin-top: 38px;
-    }
-
-    .auth-heading h1 {
-        font-size: 39px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@media(prefers-reduced-motion: reduce) {
-    .falling-star {
+@media(max-width:750px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 23px;
+    }
+
+    .app {
+        padding: 20px 14px 35px;
+    }
+
+    .header {
+        margin: 25px 0;
+    }
+}
+
+@media(max-width:420px) {
+    .entry-form {
+        flex-direction: column;
+    }
+
+    .add-button {
+        padding: 14px;
+    }
+
+    .roulette-name {
+        min-width: 120px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    #star-background {
         display: none;
-        animation: none;
     }
 }
 </style>
@@ -350,154 +639,507 @@ button {
 
 <body>
 
-<!-- FALLING STARS BACKGROUND -->
 <div id="star-background" aria-hidden="true"></div>
 
 <div class="app">
+<div class="container">
 
-<section class="screen active" id="authScreen">
+<header class="header">
+    <div class="version">GIVEAWAY SYSTEM · V.1.0.0</div>
+    <h1>Giveaway Roulette.</h1>
+    <p><i>Add your entries. Spin the roulette. Discover your winner.</i></p>
+</header>
 
-    <div class="auth-screen">
+<div class="main-grid">
 
-        <div class="auth-wrapper">
+<!-- PLAYER ENTRIES -->
 
-            <div class="auth-heading">
+<section class="panel glass">
 
-                <h1 id="authTitle">Join the world.</h1>
+    <h2 class="panel-title">Player Entries</h2>
+    <p class="panel-description">Manage the participants of your giveaway.</p>
 
-                <p id="authDescription">
-                    <i>Create your account and become part of our worldwide pageant community.</i>
-                </p>
+    <form class="entry-form" id="entryForm">
+        <input
+            type="text"
+            id="playerInput"
+            placeholder="Enter player username..."
+            maxlength="40"
+            autocomplete="off"
+            required
+        >
+        <button type="submit" class="add-button">Add +</button>
+    </form>
 
-            </div>
+    <div class="entry-info">
+        <span>Registered Participants</span>
+        <span class="entry-count" id="entryCount">0 Players</span>
+    </div>
 
-            <div class="auth-tabs">
-
-                <button
-                    class="auth-tab active"
-                    id="signupTab"
-                    onclick="switchAuth('signup')">
-                    Sign Up
-                </button>
-
-                <button
-                    class="auth-tab"
-                    id="loginTab"
-                    onclick="switchAuth('login')">
-                    Log In
-                </button>
-
-            </div>
-
-            <!-- SIGN UP -->
-
-            <form class="auth-form active" id="signupForm">
-
-                <div class="field">
-                    <label>Email Address</label>
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Enter your email address"
-                        autocomplete="email"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Discord Username</label>
-                    <input
-                        type="text"
-                        name="discord"
-                        placeholder="Enter your Discord username"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Roblox Username</label>
-                    <input
-                        type="text"
-                        name="roblox"
-                        placeholder="Enter your Roblox username"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Create a password"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required>
-                </div>
-
-                <button class="main-button" type="submit">
-                    Create Account →
-                </button>
-
-            </form>
-
-            <!-- LOG IN -->
-
-            <form class="auth-form" id="loginForm">
-
-                <div class="field">
-                    <label>Email Address</label>
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Your registered email"
-                        autocomplete="email"
-                        required>
-                </div>
-
-                <div class="field">
-                    <label>Password</label>
-                    <input
-                        type="password"
-                        name="password"
-                        placeholder="Your password"
-                        autocomplete="current-password"
-                        required>
-                </div>
-
-                <button class="main-button" type="submit">
-                    Log In →
-                </button>
-
-            </form>
-
-            <p class="auth-note">
-                WORLDWIDE PAGEANT VOTINGS · V.0.0.1
-            </p>
-
+    <div class="player-list" id="playerList">
+        <div class="empty-state">
+            No players have been added yet.
         </div>
+    </div>
 
+    <div class="entry-actions">
+        <button class="secondary-button" id="shuffleButton">
+            Shuffle Entries
+        </button>
+        <button class="secondary-button" id="clearButton">
+            Clear All
+        </button>
     </div>
 
 </section>
 
-<div class="toast" id="toast"></div>
+<!-- ROULETTE -->
+
+<section class="panel glass roulette-panel">
+
+    <h2 class="panel-title">The Roulette</h2>
+    <p class="panel-description">Let the roulette decide your lucky winner.</p>
+
+    <div class="roulette-display" id="rouletteDisplay">
+
+        <div class="pointer"></div>
+
+        <div class="roulette-placeholder" id="roulettePlaceholder">
+            Waiting for participants...
+        </div>
+
+        <div class="roulette-track" id="rouletteTrack"></div>
+
+    </div>
+
+    <p class="roulette-status" id="rouletteStatus">
+        Ready to start your giveaway.
+    </p>
+
+    <button class="spin-button" id="spinButton" disabled>
+        Spin Roulette →
+    </button>
+
+    <button class="reset-button" id="resetWinnerButton">
+        Reset Winner
+    </button>
+
+</section>
 
 </div>
 
+<footer class="footer">
+    <p>made by, fushiangggg</p>
+</footer>
+
+</div>
+</div>
+
+<!-- WINNER MODAL -->
+
+<div class="modal" id="winnerModal">
+    <div class="winner-box">
+
+        <div class="winner-icon">✦</div>
+
+        <h2>We have a winner!</h2>
+
+        <p><i>Congratulations to our lucky participant.</i></p>
+
+        <div class="winner-name" id="winnerName">
+            Player
+        </div>
+
+        <button class="winner-close" id="winnerClose">
+            Continue →
+        </button>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
 
+/* STORAGE */
+
+const STORAGE_KEY = "giveawayRouletteEntries_v1";
+
+let players = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved)) {
+        players = saved.filter(
+            p => typeof p === "string" && p.trim()
+        );
+    }
+} catch {
+    players = [];
+}
+
+let isSpinning = false;
+let currentWinner = null;
+
+const playerInput = document.getElementById("playerInput");
+const playerList = document.getElementById("playerList");
+const entryCount = document.getElementById("entryCount");
+const rouletteTrack = document.getElementById("rouletteTrack");
+const roulettePlaceholder = document.getElementById("roulettePlaceholder");
+const rouletteStatus = document.getElementById("rouletteStatus");
+const spinButton = document.getElementById("spinButton");
+const winnerModal = document.getElementById("winnerModal");
 const toast = document.getElementById("toast");
 
-function showToast(message) {
+/* TOAST */
 
+let toastTimer;
+
+function showToast(message) {
     toast.textContent = message;
     toast.classList.add("show");
 
-    setTimeout(() => {
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-    }, 3000);
+    }, 2500);
+}
+
+/* SAVE */
+
+function savePlayers() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+    } catch {
+        showToast("Unable to save entries in this browser.");
+    }
+}
+
+/* RENDER PLAYER LIST */
+
+function renderPlayers() {
+
+    playerList.innerHTML = "";
+
+    entryCount.textContent =
+        players.length + (players.length === 1 ? " Player" : " Players");
+
+    spinButton.disabled = players.length === 0 || isSpinning;
+
+    if (players.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No players have been added yet.";
+
+        playerList.appendChild(empty);
+
+    } else {
+
+        players.forEach((name,index) => {
+
+            const row = document.createElement("div");
+            row.className = "player";
+
+            const label = document.createElement("span");
+            label.className = "player-name";
+
+            const number = document.createElement("span");
+            number.className = "player-number";
+            number.textContent = String(index + 1).padStart(2,"0");
+
+            label.append(number, document.createTextNode(name));
+
+            const remove = document.createElement("button");
+            remove.className = "remove-button";
+            remove.textContent = "×";
+            remove.title = "Remove participant";
+            remove.setAttribute("aria-label","Remove " + name);
+
+            remove.addEventListener("click", () => {
+                removePlayer(index);
+            });
+
+            row.append(label,remove);
+            playerList.appendChild(row);
+
+        });
+
+    }
+
+    updateRoulettePreview();
+}
+
+/* ADD PLAYER */
+
+document.getElementById("entryForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (isSpinning) {
+        showToast("Please wait for the roulette to finish.");
+        return;
+    }
+
+    const name = playerInput.value.trim();
+
+    if (!name) return;
+
+    players.push(name);
+
+    savePlayers();
+    renderPlayers();
+
+    playerInput.value = "";
+    playerInput.focus();
+
+    showToast("Player successfully added!");
+
+});
+
+/* REMOVE PLAYER */
+
+function removePlayer(index) {
+
+    if (isSpinning) return;
+
+    players.splice(index,1);
+
+    savePlayers();
+    renderPlayers();
+
+    showToast("Player removed.");
+}
+
+/* SHUFFLE */
+
+document.getElementById("shuffleButton")
+.addEventListener("click", () => {
+
+    if (isSpinning) return;
+
+    if (players.length < 2) {
+        showToast("Add at least two players to shuffle.");
+        return;
+    }
+
+    for (let i = players.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [players[i],players[j]] = [players[j],players[i]];
+
+    }
+
+    savePlayers();
+    renderPlayers();
+
+    showToast("Entries shuffled!");
+
+});
+
+/* CLEAR */
+
+document.getElementById("clearButton")
+.addEventListener("click", () => {
+
+    if (isSpinning) return;
+
+    if (players.length === 0) {
+        showToast("There are no entries to clear.");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to remove all player entries?")) {
+        return;
+    }
+
+    players = [];
+    currentWinner = null;
+
+    savePlayers();
+    renderPlayers();
+
+    rouletteStatus.textContent = "Ready to start your giveaway.";
+
+    showToast("All entries cleared.");
+
+});
+
+/* ROULETTE PREVIEW */
+
+function updateRoulettePreview() {
+
+    if (isSpinning) return;
+
+    rouletteTrack.innerHTML = "";
+    rouletteTrack.style.transition = "none";
+    rouletteTrack.style.transform = "translateX(0)";
+
+    roulettePlaceholder.style.display =
+        players.length ? "none" : "block";
+
+    if (players.length === 0) return;
+
+    const fragment = document.createDocumentFragment();
+
+    players.forEach(name => {
+
+        const item = document.createElement("div");
+        item.className = "roulette-name";
+        item.textContent = name;
+
+        fragment.appendChild(item);
+
+    });
+
+    rouletteTrack.appendChild(fragment);
+}
+
+/* RANDOM WINNER */
+
+function secureRandomIndex(max) {
+
+    if (max <= 0) return 0;
+
+    if (window.crypto && window.crypto.getRandomValues) {
+
+        const range = 0x100000000;
+        const limit = range - (range % max);
+        const buffer = new Uint32Array(1);
+
+        let value;
+
+        do {
+            window.crypto.getRandomValues(buffer);
+            value = buffer[0];
+        } while (value >= limit);
+
+        return value % max;
+    }
+
+    return Math.floor(Math.random() * max);
+}
+
+/* SPIN */
+
+spinButton.addEventListener("click", spinRoulette);
+
+function spinRoulette() {
+
+    if (isSpinning || players.length === 0) return;
+
+    isSpinning = true;
+    spinButton.disabled = true;
+
+    currentWinner = null;
+
+    const winningIndex = secureRandomIndex(players.length);
+    const winner = players[winningIndex];
+
+    roulettePlaceholder.style.display = "none";
+    rouletteTrack.innerHTML = "";
+
+    rouletteStatus.textContent = "Roulette is spinning...";
+
+    const rounds = 9;
+    const totalItems = rounds * players.length + winningIndex + 1;
+
+    const fragment = document.createDocumentFragment();
+
+    let winningElement = null;
+
+    for (let i = 0; i < totalItems; i++) {
+
+        const name = players[i % players.length];
+
+        const item = document.createElement("div");
+        item.className = "roulette-name";
+        item.textContent = name;
+
+        if (i === totalItems - 1) {
+            item.classList.add("selected");
+            winningElement = item;
+        }
+
+        fragment.appendChild(item);
+    }
+
+    rouletteTrack.appendChild(fragment);
+
+    const display = document.getElementById("rouletteDisplay");
+
+    const targetX =
+        display.clientWidth / 2 -
+        (winningElement.offsetLeft + winningElement.offsetWidth / 2);
+
+    rouletteTrack.style.transition = "none";
+    rouletteTrack.style.transform = "translateX(0)";
+
+    // Force layout before starting the animation.
+    rouletteTrack.offsetHeight;
+
+    requestAnimationFrame(() => {
+
+        rouletteTrack.style.transition =
+            "transform 7s cubic-bezier(.08,.78,.13,1)";
+
+        rouletteTrack.style.transform =
+            `translateX(${targetX}px)`;
+
+    });
+
+    setTimeout(() => {
+
+        isSpinning = false;
+        currentWinner = winner;
+
+        rouletteStatus.textContent = "Roulette completed!";
+
+        spinButton.disabled = false;
+
+        document.getElementById("winnerName").textContent = winner;
+
+        winnerModal.classList.add("show");
+
+    }, 7200);
 
 }
 
-/* FALLING STARS GENERATOR */
+/* WINNER CLOSE */
+
+document.getElementById("winnerClose")
+.addEventListener("click", () => {
+
+    winnerModal.classList.remove("show");
+
+    rouletteStatus.textContent =
+        currentWinner ? "Winner selected: " + currentWinner : "Ready.";
+
+});
+
+/* RESET WINNER */
+
+document.getElementById("resetWinnerButton")
+.addEventListener("click", () => {
+
+    if (isSpinning) return;
+
+    winnerModal.classList.remove("show");
+
+    currentWinner = null;
+
+    rouletteStatus.textContent = "Ready to start your giveaway.";
+
+    updateRoulettePreview();
+
+    showToast("Roulette is ready again.");
+
+});
+
+/* FALLING STARS */
 
 const starBackground = document.getElementById("star-background");
 
@@ -519,59 +1161,9 @@ for (let i = 0; i < 75; i++) {
 
 }
 
-/* SIGN UP / LOG IN SWITCH */
+/* INITIALIZE */
 
-function switchAuth(type) {
-
-    const signup = type === "signup";
-
-    document.getElementById("signupTab")
-        .classList.toggle("active", signup);
-
-    document.getElementById("loginTab")
-        .classList.toggle("active", !signup);
-
-    document.getElementById("signupForm")
-        .classList.toggle("active", signup);
-
-    document.getElementById("loginForm")
-        .classList.toggle("active", !signup);
-
-    document.getElementById("authTitle").textContent =
-        signup ? "Join the world." : "Welcome back.";
-
-    document.getElementById("authDescription").innerHTML =
-        signup
-        ? "<i>Create your account and become part of our worldwide pageant community.</i>"
-        : "<i>Log in to continue your worldwide pageant experience.</i>";
-
-}
-
-/* SIGN UP SUBMISSION */
-
-document.getElementById("signupForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    if (!this.reportValidity()) return;
-
-    showToast("Registration requires a connected backend.");
-
-});
-
-/* LOG IN SUBMISSION */
-
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    if (!this.reportValidity()) return;
-
-    showToast("Login requires a connected authentication backend.");
-
-});
+renderPlayers();
 
 </script>
 
