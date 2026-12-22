@@ -4,22 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Official Pageant Portal</title>
+<title>WORLDWIDE PAGEANT VOTINGS</title>
 
 <style>
 :root {
-    --background: #080808;
-    --surface: #111111;
-    --surface-light: #181818;
-    --border: #303030;
-    --text: #ffffff;
-    --muted: #999999;
+    --bg: #050505;
+    --panel: rgba(17,17,17,.88);
+    --border: #353535;
+    --white: #fff;
+    --muted: #999;
 }
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
@@ -28,38 +27,92 @@ html {
 }
 
 body {
-    background: var(--background);
-    color: var(--text);
+    background: var(--bg);
+    color: white;
     font-family: Arial, sans-serif;
+    min-height: 100vh;
     overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 50% 20%, #202020 0%, #090909 48%, #020202 100%);
+}
+
+.star {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 7px white;
+    animation: falling linear infinite;
+}
+
+@keyframes falling {
+    0% {
+        transform: translate3d(0, -10vh, 0);
+        opacity: 0;
+    }
+    10% {
+        opacity: .9;
+    }
+    90% {
+        opacity: .8;
+    }
+    100% {
+        transform: translate3d(-100px, 110vh, 0);
+        opacity: 0;
+    }
 }
 
 /* HEADER */
 
 header {
     text-align: center;
-    padding: 65px 20px 35px;
-    animation: fadeDown 0.9s ease both;
+    padding: 75px 20px 48px;
+    animation: appear 1.2s ease both;
 }
 
-.logo {
-    font-size: 12px;
-    letter-spacing: 7px;
-    color: #888;
-    margin-bottom: 18px;
+.version {
+    display: inline-block;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 9px 17px;
+    border: 1px solid #444;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,.03);
 }
 
 header h1 {
-    font-size: clamp(30px, 6vw, 52px);
-    letter-spacing: 7px;
+    font-size: clamp(27px, 5vw, 55px);
+    letter-spacing: clamp(3px, .8vw, 8px);
+    line-height: 1.3;
     font-weight: 700;
+    text-shadow: 0 0 30px rgba(255,255,255,.13);
 }
 
-header p {
-    margin-top: 15px;
-    color: var(--muted);
+header .subtitle {
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 17px;
+}
+
+.credit {
+    color: #777;
     font-size: 12px;
-    letter-spacing: 3px;
+    margin-top: 22px;
 }
 
 /* NAVIGATION */
@@ -71,60 +124,61 @@ nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 9px;
-    padding: 15px;
-    background: rgba(8,8,8,0.94);
-    border-top: 1px solid #202020;
-    border-bottom: 1px solid #303030;
+    gap: 8px;
+    padding: 14px;
+    background: rgba(5,5,5,.9);
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
     backdrop-filter: blur(15px);
 }
 
 nav a {
-    color: #999;
-    text-decoration: none;
-    font-size: 11px;
+    color: #aaa;
+    font-size: 10px;
     letter-spacing: 1px;
-    padding: 12px 17px;
+    text-decoration: none;
+    padding: 12px 16px;
     border: 1px solid transparent;
-    border-radius: 9px;
-    transition: 0.3s ease;
+    border-radius: 8px;
+    transition: .3s ease;
 }
 
 nav a:hover,
 nav a.active {
     color: white;
-    background: #202020;
+    background: #222;
     border-color: #555;
     transform: translateY(-2px);
 }
 
-/* MAIN CONTAINER */
+/* LAYOUT */
 
 .container {
-    width: min(100% - 36px, 950px);
-    margin: 45px auto 80px;
+    width: min(100% - 32px, 950px);
+    margin: 48px auto 75px;
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
-/* SECTION FRAMES */
+/* INDIVIDUAL SECTION FRAMES */
 
 .section {
     position: relative;
     padding: 35px;
-    background: linear-gradient(145deg, #171717, #101010);
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 17px;
+    backdrop-filter: blur(12px);
     overflow: hidden;
 
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(35px);
     transition:
-        opacity 0.7s ease,
-        transform 0.7s ease,
-        border-color 0.3s ease,
-        background 0.3s ease;
+        opacity .8s ease,
+        transform .8s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
 }
 
 .section.visible {
@@ -133,44 +187,57 @@ nav a.active {
 }
 
 .section:hover {
-    border-color: #666;
+    border-color: #777;
+    box-shadow: 0 10px 40px rgba(255,255,255,.035);
 }
 
-/* SECTION HEADER */
+/* FRAME TOP ACCENT */
 
-.section-top {
+.section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 35px;
+    width: 65px;
+    height: 2px;
+    background: #aaa;
+    opacity: .7;
+}
+
+/* TITLES */
+
+.section-heading {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
 }
 
-.section-number {
-    width: 43px;
-    height: 43px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #242424;
+.number {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: #bbb;
+    background: #222;
     border: 1px solid #444;
-    border-radius: 11px;
-    color: #aaa;
-    font-size: 13px;
+    border-radius: 10px;
+    font-size: 12px;
 }
 
 .section h2 {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 600;
 }
 
-.section-description {
-    color: var(--muted);
+.description {
+    color: #999;
     font-size: 13px;
     line-height: 1.8;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
-/* FORMS */
+/* INPUTS */
 
 .form-group {
     margin-bottom: 17px;
@@ -178,27 +245,26 @@ nav a.active {
 
 label {
     display: block;
-    font-size: 12px;
     color: #bbb;
+    font-size: 12px;
     margin-bottom: 9px;
 }
 
 input {
     width: 100%;
     padding: 15px;
-    background: #090909;
-    border: 1px solid #333;
+    background: #080808;
+    border: 1px solid #353535;
     border-radius: 9px;
     color: white;
     outline: none;
     font-size: 13px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 input:focus {
     border-color: #aaa;
-    background: #141414;
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.04);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.04);
 }
 
 input::placeholder {
@@ -215,88 +281,97 @@ button {
     color: black;
     border: 1px solid white;
     border-radius: 9px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: .3s ease;
 }
 
 button:hover {
-    background: #cfcfcf;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255,255,255,0.08);
+    background: #ccc;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255,255,255,.08);
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: scale(.98);
 }
 
-/* COMING SOON */
+/* STATUS */
 
-.coming-soon {
+.status-box {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    align-items: center;
+    gap: 12px;
     padding: 19px;
-    background: #0b0b0b;
-    border: 1px solid #292929;
-    border-radius: 11px;
+    background: rgba(0,0,0,.5);
+    border: 1px solid #333;
+    border-radius: 10px;
 }
 
-.coming-soon span {
+.status-box span {
+    color: #bbb;
     font-size: 12px;
-    color: #aaa;
 }
 
 .status {
-    padding: 7px 11px;
-    border: 1px solid #444;
-    border-radius: 20px;
+    color: #ccc;
     font-size: 9px;
     letter-spacing: 1px;
-    color: #bbb;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 7px 11px;
     white-space: nowrap;
 }
 
-/* NOTIFICATION */
+/* MESSAGES */
 
-#message {
+.message {
     display: none;
-    margin-top: 18px;
-    padding: 15px;
-    background: #1c1c1c;
+    margin-top: 17px;
+    padding: 14px;
+    background: #1b1b1b;
     border: 1px solid #555;
     border-radius: 9px;
-    color: white;
+    color: #ddd;
     font-size: 12px;
-    animation: fadeUp 0.4s ease;
+    animation: appear .4s ease;
 }
 
 /* FOOTER */
 
 footer {
-    border-top: 1px solid #292929;
     padding: 35px 15px;
     text-align: center;
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 2px;
+    border-top: 1px solid #292929;
+    background: rgba(0,0,0,.7);
+}
+
+footer h3 {
+    font-size: 12px;
+    letter-spacing: 3px;
 }
 
 footer p {
-    margin-top: 10px;
-    color: #555;
-    font-size: 10px;
+    color: #777;
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+footer .made {
+    color: #999;
+    font-style: italic;
+    margin-top: 18px;
 }
 
 /* ANIMATIONS */
 
-@keyframes fadeDown {
+@keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(-25px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -304,63 +379,53 @@ footer p {
     }
 }
 
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* RESPONSIVE */
+/* MOBILE */
 
 @media(max-width: 600px) {
     header {
-        padding: 45px 15px 25px;
+        padding: 55px 15px 35px;
     }
 
-    header h1 {
-        letter-spacing: 4px;
+    header .subtitle {
+        font-size: 9px;
+        letter-spacing: 2px;
     }
 
     nav {
-        gap: 5px;
-        padding: 10px 5px;
+        gap: 3px;
+        padding: 9px 4px;
     }
 
     nav a {
-        font-size: 9px;
-        padding: 10px;
+        font-size: 8px;
+        padding: 10px 8px;
     }
 
     .container {
-        width: calc(100% - 24px);
+        width: calc(100% - 22px);
         margin-top: 25px;
-        gap: 16px;
+        gap: 17px;
     }
 
     .section {
-        padding: 23px 19px;
+        padding: 24px 19px;
         border-radius: 13px;
     }
 
     .section h2 {
-        font-size: 18px;
-    }
-
-    .coming-soon {
-        padding: 14px;
+        font-size: 17px;
     }
 }
 
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    .star {
+        display: none;
     }
 
     .section {
@@ -373,10 +438,16 @@ footer p {
 
 <body>
 
+<div id="stars"></div>
+
 <header>
-    <div class="logo">OFFICIAL PLATFORM</div>
-    <h1>PAGEANT PORTAL</h1>
-    <p>APPLICATION & VOTING PLATFORM</p>
+    <div class="version">VERSION 0.0.1</div>
+
+    <h1>WORLDWIDE<br>PAGEANT VOTINGS</h1>
+
+    <p class="subtitle">OFFICIAL APPLICATION & VOTING PLATFORM</p>
+
+    <p class="credit"><i>Made (Fushiannggg)</i></p>
 </header>
 
 <nav>
@@ -389,118 +460,105 @@ footer p {
 
 <div class="container">
 
-    <!-- APPLICATION -->
-
     <section class="section" id="application">
-        <div class="section-top">
-            <div class="section-number">01</div>
+        <div class="section-heading">
+            <div class="number">01</div>
             <h2>Candidate Application</h2>
         </div>
 
-        <p class="section-description">
-            Complete the official application form to register as a candidate.
-            Please provide accurate information before submitting.
+        <p class="description">
+            Complete your official candidate application.
+            Make sure all information is accurate before submitting.
         </p>
 
         <form id="applicationForm">
 
             <div class="form-group">
                 <label>Discord Username</label>
-                <input type="text" placeholder="Enter your Discord username" required>
+                <input type="text" placeholder="Enter Discord username" required>
             </div>
 
             <div class="form-group">
                 <label>Roblox Username</label>
-                <input type="text" placeholder="Enter your Roblox username" required>
+                <input type="text" placeholder="Enter Roblox username" required>
             </div>
 
             <div class="form-group">
                 <label>Email Address</label>
-                <input type="email" placeholder="Enter your email address" required>
+                <input type="email" placeholder="Enter email address" required>
             </div>
 
             <div class="form-group">
                 <label>Country / Province</label>
-                <input type="text" placeholder="Enter your country or province" required>
+                <input type="text" placeholder="Enter country or province" required>
             </div>
 
             <button type="submit">SUBMIT APPLICATION</button>
-
-            <div id="message"></div>
+            <div class="message" id="applicationMessage"></div>
 
         </form>
     </section>
 
-    <!-- VOTING -->
-
     <section class="section" id="voting">
-        <div class="section-top">
-            <div class="section-number">02</div>
+        <div class="section-heading">
+            <div class="number">02</div>
             <h2>Delegate Voting</h2>
         </div>
 
-        <p class="section-description">
-            Support your favorite delegates through the official voting portal.
+        <p class="description">
+            Choose and support your favorite delegates in official pageant events.
         </p>
 
-        <div class="coming-soon">
-            <span>Official Voting System</span>
+        <div class="status-box">
+            <span>Worldwide Voting System</span>
             <div class="status">COMING SOON</div>
         </div>
     </section>
 
-    <!-- HEADSHOTS -->
-
     <section class="section" id="headshots">
-        <div class="section-top">
-            <div class="section-number">03</div>
+        <div class="section-heading">
+            <div class="number">03</div>
             <h2>Official Headshots</h2>
         </div>
 
-        <p class="section-description">
-            Explore the official delegate portraits and candidate gallery.
+        <p class="description">
+            Discover official delegate headshots and contestant galleries.
         </p>
 
-        <div class="coming-soon">
+        <div class="status-box">
             <span>Delegate Gallery</span>
             <div class="status">COMING SOON</div>
         </div>
     </section>
 
-    <!-- REDEEM -->
-
     <section class="section" id="redeem">
-        <div class="section-top">
-            <div class="section-number">04</div>
+        <div class="section-heading">
+            <div class="number">04</div>
             <h2>Redeem Voting Code</h2>
         </div>
 
-        <p class="section-description">
-            Enter your official voting code to redeem your available voting benefits.
+        <p class="description">
+            Enter your official voting code below.
         </p>
 
-        <input type="text" placeholder="Enter your redemption code">
+        <input id="redeemInput" type="text" placeholder="Enter redemption code">
 
-        <button type="button" onclick="redeemDemo()">
-            REDEEM CODE
-        </button>
+        <button type="button" onclick="redeemCode()">REDEEM CODE</button>
 
-        <div id="redeemMessage"></div>
+        <div class="message" id="redeemMessage"></div>
     </section>
 
-    <!-- ADMIN -->
-
     <section class="section" id="admin">
-        <div class="section-top">
-            <div class="section-number">05</div>
+        <div class="section-heading">
+            <div class="number">05</div>
             <h2>Administrator</h2>
         </div>
 
-        <p class="section-description">
-            Authorized administrators can access event management and platform controls.
+        <p class="description">
+            Authorized administrators can manage events and platform settings.
         </p>
 
-        <div class="coming-soon">
+        <div class="status-box">
             <span>Administrator Dashboard</span>
             <div class="status">RESTRICTED</div>
         </div>
@@ -509,38 +567,56 @@ footer p {
 </div>
 
 <footer>
-    OFFICIAL PAGEANT PORTAL © 2026
-    <p>APPLICATION • VOTING • DELEGATE MANAGEMENT</p>
+    <h3>WORLDWIDE PAGEANT VOTINGS</h3>
+    <p>VERSION 0.0.1</p>
+    <p class="made"><i>Made (Fushiannggg)</i></p>
+    <p>© 2026 ALL RIGHTS RESERVED</p>
 </footer>
 
 <script>
 
-/* SECTION SCROLL ANIMATION */
+/* FALLING STARS */
 
-const observer = new IntersectionObserver((entries) => {
+const starContainer = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+
+    const size = Math.random() * 2 + 1;
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.animationDuration = (Math.random() * 7 + 5) + "s";
+    star.style.animationDelay = (Math.random() * 10) + "s";
+
+    starContainer.appendChild(star);
+}
+
+/* SECTION ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
             observer.unobserve(entry.target);
         }
     });
-}, {
-    threshold: 0.12
-});
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".section").forEach(section => {
     observer.observe(section);
 });
 
-/* ACTIVE NAVIGATION */
+/* NAVIGATION ACTIVE STATE */
 
-const sections = document.querySelectorAll(".section");
-const navLinks = document.querySelectorAll("nav a");
+const links = document.querySelectorAll("nav a");
 
 const navObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            navLinks.forEach(link => {
+            links.forEach(link => {
                 link.classList.toggle(
                     "active",
                     link.getAttribute("href") === "#" + entry.target.id
@@ -548,11 +624,11 @@ const navObserver = new IntersectionObserver(entries => {
             });
         }
     });
-}, {
-    threshold: 0.35
-});
+}, { threshold: 0.35 });
 
-sections.forEach(section => navObserver.observe(section));
+document.querySelectorAll(".section").forEach(section => {
+    navObserver.observe(section);
+});
 
 /* APPLICATION DEMO */
 
@@ -560,29 +636,25 @@ document.getElementById("applicationForm")
 .addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const message = document.getElementById("message");
+    const message = document.getElementById("applicationMessage");
 
     message.textContent =
-        "Demo only. Database connection is not yet configured.";
+        "Demo only. Database connection is not configured yet.";
 
     message.style.display = "block";
 });
 
 /* REDEEM DEMO */
 
-function redeemDemo() {
+function redeemCode() {
+    const input = document.getElementById("redeemInput");
     const message = document.getElementById("redeemMessage");
 
-    message.textContent =
-        "Demo only. Code redemption is not yet configured.";
+    message.textContent = input.value.trim()
+        ? "Demo only. Code verification is not configured yet."
+        : "Please enter a redemption code.";
 
     message.style.display = "block";
-    message.style.marginTop = "15px";
-    message.style.padding = "15px";
-    message.style.background = "#1c1c1c";
-    message.style.border = "1px solid #555";
-    message.style.borderRadius = "9px";
-    message.style.fontSize = "12px";
 }
 
 </script>
