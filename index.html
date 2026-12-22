@@ -1,1 +1,137 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Pageant Portal</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  text-align: center;
+  padding: 45px 15px 25px;
+  border-bottom: 1px solid #292929;
+}
+header h1 {
+  letter-spacing: 6px;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  border: 1px solid #292929;
+  padding: 13px 20px;
+  border-radius: 12px;
+}
+nav a:hover {
+  border-color: white;
+  color: white;
+}
+main {
+  max-width: 850px;
+  margin: 55px auto;
+  padding: 35px;
+  background: #151515;
+  border: 1px solid #444;
+  border-radius: 22px;
+}
+input, button {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+input {
+  background: #080808;
+  color: white;
+  border: 1px solid #333;
+}
+button {
+  background: white;
+  color: black;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  color: #888;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>PAGEANT PORTAL</h1>
+  <p>OFFICIAL APPLICATION & VOTING PLATFORM</p>
+  <nav>
+    <a href="#application">APPLICATION</a>
+    <a href="#voting">VOTINGS</a>
+    <a href="#headshots">HEADSHOTS</a>
+    <a href="#redeem">REDEEM</a>
+    <a href="#admin">ADMIN</a>
+  </nav>
+</header>
+
+<main id="application">
+  <h2>Candidate Application Form</h2>
+  <p>Complete your official candidate application.</p>
+
+  <form id="applicationForm">
+    <input placeholder="Discord Username" required>
+    <input placeholder="Roblox Username" required>
+    <input type="email" placeholder="Email Address" required>
+    <input placeholder="Country Name" required>
+    <button type="submit">SUBMIT APPLICATION</button>
+  </form>
+  <p id="message"></p>
+</main>
+
+<main id="voting">
+  <h2>Delegate Voting</h2>
+  <p>Voting portal coming soon.</p>
+</main>
+
+<main id="headshots">
+  <h2>Official Headshots</h2>
+  <p>Delegate gallery coming soon.</p>
+</main>
+
+<main id="redeem">
+  <h2>Redeem Voting Code</h2>
+  <p>Code redemption coming soon.</p>
+</main>
+
+<main id="admin">
+  <h2>Administrator</h2>
+  <p>Admin dashboard coming soon.</p>
+</main>
+
+<footer>
+  OFFICIAL PAGEANT PORTAL © 2026
+</footer>
+
+<script>
+document.getElementById("applicationForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+  document.getElementById("message").textContent =
+    "Demo only. Database connection not yet configured.";
+});
+</script>
+</body>
+</html>
