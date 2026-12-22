@@ -38,11 +38,45 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
+    pointer-events: none;
     background:
         radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.15), transparent 50%),
         radial-gradient(ellipse at 0% 100%, rgba(255,255,255,.07), transparent 40%),
         radial-gradient(ellipse at 100% 80%, rgba(255,255,255,.05), transparent 40%);
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px 2px rgba(255,255,255,.5);
+    animation: falling linear infinite;
+    opacity: 0;
+}
+
+@keyframes falling {
+    0% {
+        transform: translateY(-20px) translateX(0);
+        opacity: 0;
+    }
+    10% { opacity: .9; }
+    85% { opacity: .7; }
+    100% {
+        transform: translateY(110vh) translateX(80px);
+        opacity: 0;
+    }
 }
 
 .page {
@@ -51,6 +85,8 @@ body::before {
     justify-content: center;
     align-items: center;
     padding: 30px 18px;
+    position: relative;
+    z-index: 1;
     animation: fadeIn .9s ease;
 }
 
@@ -73,20 +109,16 @@ body::before {
     padding: 42px;
     position: relative;
     overflow: hidden;
-
     border: 1px solid rgba(255,255,255,.19);
     border-radius: 32px;
-
     background: linear-gradient(
         145deg,
         rgba(255,255,255,.12),
         rgba(255,255,255,.025) 55%,
         rgba(255,255,255,.07)
     );
-
     backdrop-filter: blur(35px);
     -webkit-backdrop-filter: blur(35px);
-
     box-shadow:
         0 30px 100px rgba(0,0,0,.65),
         0 0 55px rgba(255,255,255,.06),
@@ -153,14 +185,11 @@ body::before {
     width: 100%;
     height: 54px;
     padding: 0 17px;
-
     border: 1px solid rgba(255,255,255,.15);
     border-radius: 15px;
-
     outline: none;
     color: white;
     background: rgba(0,0,0,.4);
-
     font-size: 13px;
     transition: .3s;
 }
@@ -180,19 +209,14 @@ body::before {
     width: 100%;
     height: 55px;
     margin-top: 8px;
-
     border: none;
     border-radius: 30px;
-
     background: white;
     color: black;
-
     font-size: 14px;
     font-weight: 400;
-
     cursor: pointer;
     transition: .3s;
-
     box-shadow: 0 5px 25px rgba(255,255,255,.12);
 }
 
@@ -218,15 +242,12 @@ body::before {
     bottom: 25px;
     left: 50%;
     transform: translate(-50%, 20px);
-
     padding: 14px 22px;
     border-radius: 30px;
     border: 1px solid var(--border);
-
     background: rgba(30,30,30,.95);
     color: white;
     font-size: 12px;
-
     opacity: 0;
     pointer-events: none;
     transition: .3s;
@@ -258,13 +279,21 @@ body::before {
         letter-spacing: 2px;
     }
 }
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<main class="page">
+<div id="stars"></div>
 
+<main class="page">
     <section class="signup-container">
 
         <div class="brand">
@@ -297,6 +326,7 @@ body::before {
                     type="text"
                     name="discord"
                     placeholder="Enter your Discord username"
+                    autocomplete="off"
                     required
                 >
             </div>
@@ -307,6 +337,7 @@ body::before {
                     type="text"
                     name="roblox"
                     placeholder="Enter your Roblox username"
+                    autocomplete="off"
                     required
                 >
             </div>
@@ -322,7 +353,6 @@ body::before {
         </div>
 
     </section>
-
 </main>
 
 <div class="toast" id="toast"></div>
@@ -340,6 +370,35 @@ function showToast(message) {
     }, 3000);
 }
 
+// Falling stars
+const starContainer = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDuration = (5 + Math.random() * 10) + "s";
+    star.style.animationDelay = (Math.random() * 10) + "s";
+
+    const size = Math.random() * 2 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    starContainer.appendChild(star);
+}
+
+// Persistent browser registration
+const STORAGE_KEY = "wpv_registrations_v1";
+
+function getRegistrations() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+        return [];
+    }
+}
+
 form.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -348,14 +407,40 @@ form.addEventListener("submit", function(event) {
     const formData = new FormData(form);
 
     const account = {
-        email: formData.get("email"),
-        discord: formData.get("discord"),
-        roblox: formData.get("roblox")
+        email: formData.get("email").trim(),
+        discord: formData.get("discord").trim(),
+        roblox: formData.get("roblox").trim(),
+        registeredAt: new Date().toISOString()
     };
 
-    console.log("Sign up information:", account);
+    const registrations = getRegistrations();
 
-    showToast("Information received! Registration backend needed.");
+    const exists = registrations.some(
+        user => user.email.toLowerCase() === account.email.toLowerCase()
+    );
+
+    if (exists) {
+        showToast("This email is already registered.");
+        return;
+    }
+
+    try {
+        registrations.push(account);
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(registrations)
+        );
+
+        showToast("Registration saved successfully!");
+        form.reset();
+
+        console.log("Registration saved.");
+
+    } catch (error) {
+        showToast("Unable to save registration.");
+        console.error(error);
+    }
 });
 </script>
 
