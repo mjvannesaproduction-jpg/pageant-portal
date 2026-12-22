@@ -8,22 +8,23 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #090a10;
-    --white: #f7f6ff;
-    --muted: #aaa9b8;
-    --glass: rgba(255,255,255,.065);
-    --line: rgba(255,255,255,.13);
-    --lavender: #b9aaff;
+    --bg: #090a0e;
+    --surface: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.11);
+    --text: #f5f4f8;
+    --muted: #9695a2;
+    --silver: #d9d7e5;
+    --purple: #b9aaff;
 }
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 html {
@@ -31,14 +32,9 @@ html {
 }
 
 body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 8% 8%, rgba(107,91,190,.20), transparent 32%),
-        radial-gradient(ellipse at 92% 28%, rgba(104,128,190,.15), transparent 28%),
-        radial-gradient(ellipse at 50% 100%, rgba(130,91,163,.13), transparent 38%),
-        var(--bg);
-    color: var(--white);
-    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
     overflow-x: hidden;
 }
 
@@ -47,478 +43,473 @@ button {
     cursor: pointer;
 }
 
-/* Ambient lighting */
-
 .ambient {
     position: fixed;
-    width: 400px;
-    height: 400px;
+    width: 500px;
+    height: 500px;
     border-radius: 50%;
-    filter: blur(120px);
-    opacity: .16;
+    filter: blur(130px);
+    opacity: .13;
     pointer-events: none;
     z-index: -1;
-    animation: ambientMove 12s ease-in-out infinite alternate;
+    animation: floatLight 12s ease-in-out infinite alternate;
 }
 
-.ambient.one {
-    background: #8875ff;
-    top: -180px;
-    left: -150px;
+.light-one {
+    background: #8270d9;
+    top: -230px;
+    left: -170px;
 }
 
-.ambient.two {
-    background: #6579c9;
-    right: -180px;
-    top: 40%;
+.light-two {
+    background: #7185bd;
+    right: -230px;
+    top: 35%;
     animation-delay: -5s;
 }
 
-@keyframes ambientMove {
-    from { transform: translate(0,0); }
-    to { transform: translate(90px,70px); }
+@keyframes floatLight {
+    to { transform: translate(100px,80px); }
 }
 
-/* Navigation */
-
 .container {
-    width: min(1160px, calc(100% - 44px));
+    width: min(1250px, calc(100% - 64px));
     margin: auto;
 }
 
-header {
-    height: 88px;
+/* NAVIGATION */
+
+.navbar {
+    height: 90px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.07);
 }
 
-.brand {
+.logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
 }
 
-.brand-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 14px;
+.logo-symbol {
+    width: 39px;
+    height: 39px;
     display: grid;
     place-items: center;
-    background: linear-gradient(145deg,#d4caff,#8d80d4,#514b7e);
-    box-shadow: 0 0 32px #a89aff42;
+    border-radius: 12px;
+    background: linear-gradient(140deg,#ded8ff,#8577c8);
+    color: #191622;
     font-weight: 800;
+    font-size: 17px;
 }
 
-.brand-name {
+.logo-text {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.3px;
-    line-height: 1.6;
+    letter-spacing: 1.7px;
 }
 
-.brand-name small {
+.logo-text small {
     display: block;
-    color: var(--muted);
+    color: #92919e;
     font-size: 8px;
-    letter-spacing: 2.5px;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: #aaa9b5;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .version {
-    padding: 9px 13px;
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    background: var(--glass);
-    color: #d5ceff;
     font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    backdrop-filter: blur(20px);
+    letter-spacing: 1.5px;
+    color: #c8c1f3;
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 30px;
 }
 
-/* Sections */
-
-section {
-    padding: 34px 0 76px;
-}
-
-/* SECTION 01 */
+/* HERO */
 
 .hero {
-    min-height: 445px;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 34px;
-    position: relative;
-    overflow: hidden;
+    min-height: 620px;
     display: flex;
     align-items: center;
-    padding: clamp(30px,7vw,78px);
-
-    background:
-        linear-gradient(
-            115deg,
-            rgba(104,94,160,.73),
-            rgba(66,67,111,.62) 45%,
-            rgba(35,37,57,.78)
-        );
-
-    box-shadow:
-        inset 0 1px rgba(255,255,255,.16),
-        0 30px 100px #0006;
-
-    backdrop-filter: blur(24px);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    right: -80px;
-    top: -230px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(228,217,255,.36),
-        rgba(177,159,255,.1) 38%,
-        transparent 70%
-    );
-    filter: blur(9px);
-    animation: glow 7s ease-in-out infinite alternate;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    right: 100px;
-    bottom: -280px;
-    border-radius: 50%;
-    background: radial-gradient(circle,rgba(151,173,255,.3),transparent 68%);
-    filter: blur(12px);
-}
-
-@keyframes glow {
-    from { transform: translate(0,0) scale(.92); }
-    to { transform: translate(-30px,25px) scale(1.1); }
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
 }
 
 .hero-content {
+    max-width: 720px;
     position: relative;
-    z-index: 1;
-    max-width: 650px;
-    animation: appear .8s ease both;
+    z-index: 2;
+    animation: reveal .9s ease both;
 }
 
-.kicker {
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c3b9ff;
     font-size: 9px;
-    font-weight: 800;
     letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #e3ddff;
+    font-weight: 800;
 }
 
-h1 {
-    font-size: clamp(40px,7vw,78px);
-    letter-spacing: -4px;
-    line-height: 1.04;
-    margin: 19px 0;
-    font-weight: 700;
+.hero-label:before {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background: #b9aaff;
 }
 
-.hero p {
-    max-width: 510px;
-    color: #e0deeb;
+.hero h1 {
+    font-size: clamp(48px,8vw,100px);
+    line-height: 1.02;
+    letter-spacing: -5px;
+    font-weight: 600;
+    margin: 28px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(100deg,#fff,#bfb5f4 65%,#8580b7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 470px;
+    color: #a8a7b3;
     font-size: 13px;
     line-height: 2;
 }
 
-.actions {
+.hero-buttons {
     display: flex;
-    gap: 11px;
-    flex-wrap: wrap;
-    margin-top: 29px;
+    gap: 13px;
+    margin-top: 35px;
 }
 
-.btn {
-    border: 1px solid transparent;
-    border-radius: 999px;
-    padding: 14px 21px;
+.button-primary {
+    border: none;
+    padding: 16px 25px;
+    border-radius: 8px;
+    background: linear-gradient(110deg,#f2efff,#c6baf4);
+    color: #191622;
     font-size: 10px;
     font-weight: 800;
     transition: .25s;
 }
 
-.btn:hover {
+.button-primary:hover {
     transform: translateY(-3px);
+    box-shadow: 0 12px 35px #b5a6ff38;
 }
 
-.primary {
-    color: #211e30;
-    background: linear-gradient(115deg,#fff,#d9d0ff);
-    box-shadow: 0 8px 30px #c9baff38;
-}
-
-.secondary {
+.button-secondary {
+    padding: 15px 23px;
+    border-radius: 8px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
     color: white;
-    background: rgba(255,255,255,.09);
-    border-color: rgba(255,255,255,.2);
-    backdrop-filter: blur(16px);
+    font-size: 10px;
+    font-weight: 700;
+    transition: .25s;
 }
 
-/* SECTION 02 */
+.button-secondary:hover {
+    background: rgba(255,255,255,.1);
+}
 
-.section-head {
+/* HERO LIGHTING */
+
+.hero-light {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -120px;
+    top: -10px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(153,139,235,.18),
+        rgba(115,110,174,.07) 35%,
+        transparent 70%
+    );
+    filter: blur(20px);
+    animation: pulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    to { transform: scale(1.15); opacity: .65; }
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 10%;
+    top: 20%;
+    width: 340px;
+    height: 430px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 48% 48% 12px 12px;
+    transform: rotate(12deg);
+    background: linear-gradient(145deg,rgba(255,255,255,.045),transparent 70%);
+    box-shadow: 0 0 100px rgba(150,135,255,.08);
+}
+
+.hero-decoration:before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: inherit;
+}
+
+/* SECTION HEADER */
+
+.section {
+    padding: 65px 0 90px;
+}
+
+.section-heading {
     display: flex;
-    align-items: end;
     justify-content: space-between;
+    align-items: end;
+    margin-bottom: 35px;
     gap: 20px;
-    margin-bottom: 24px;
 }
 
-.index {
+.section-number {
+    color: #b5a8ff;
     font-size: 9px;
+    letter-spacing: 3px;
     font-weight: 800;
-    letter-spacing: 2.8px;
-    color: #b9adff;
 }
 
-h2 {
-    font-size: clamp(25px,4vw,36px);
-    letter-spacing: -1.5px;
-    margin-top: 10px;
+.section-heading h2 {
+    font-size: clamp(30px,5vw,48px);
+    letter-spacing: -2px;
+    font-weight: 600;
+    margin-top: 13px;
 }
 
-.subcopy {
-    max-width: 400px;
+.section-heading p {
     color: var(--muted);
+    max-width: 360px;
     font-size: 11px;
     line-height: 1.9;
 }
 
-/* Glass voting panel */
+/* EVENT BAR */
 
-.glass-panel {
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    padding: clamp(17px,3vw,29px);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.085),
-            rgba(255,255,255,.025)
-        );
-
-    box-shadow:
-        inset 0 1px rgba(255,255,255,.07),
-        0 24px 80px #0004;
-
-    backdrop-filter: blur(28px);
-}
-
-.event-head {
+.event-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    padding-bottom: 21px;
+    gap: 20px;
+    padding: 22px 25px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.035);
+    backdrop-filter: blur(20px);
     margin-bottom: 22px;
-    border-bottom: 1px solid rgba(255,255,255,.1);
 }
 
-.event-name {
+.event-title {
     font-size: 12px;
     font-weight: 700;
 }
 
-.event-note {
+.event-subtitle {
     font-size: 9px;
     color: var(--muted);
     margin-top: 6px;
 }
 
-.open {
+.event-status {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 8px 11px;
-    border-radius: 30px;
-    background: rgba(112,220,164,.1);
-    color: #a2e9c1;
-    font-size: 8px;
+    gap: 8px;
+    color: #a3e4bd;
+    font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
-    white-space: nowrap;
 }
 
-.open i {
+.event-status i {
     width: 6px;
     height: 6px;
+    background: #82e5a9;
     border-radius: 50%;
-    background: #7ce4a9;
-    box-shadow: 0 0 12px #7ce4a9;
+    box-shadow: 0 0 12px #82e5a9;
 }
+
+/* DELEGATES */
 
 .delegate-grid {
     display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
 }
 
-/* Delegate cards */
-
-.card {
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 22px;
+.delegate-card {
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.035);
+    backdrop-filter: blur(20px);
     overflow: hidden;
-    background: rgba(7,8,14,.38);
-    transition: .25s;
-    animation: appear .7s both;
+    transition: .3s;
+    animation: reveal .8s both;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #c1b5ff65;
-    box-shadow: 0 18px 42px #0005;
+.delegate-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(190,177,255,.4);
+    box-shadow: 0 20px 55px #0007;
 }
 
-.portrait {
-    height: 205px;
+.delegate-image {
+    height: 280px;
+    position: relative;
     display: grid;
     place-items: center;
-    position: relative;
     overflow: hidden;
-    background: linear-gradient(145deg,#6a6387,#35344f 60%,#1b1c2a);
+    background:
+        radial-gradient(circle at 50% 40%,#777092,#3a384e 55%,#171820);
 }
 
-.portrait::before {
+.delegate-image:after {
     content: "";
     position: absolute;
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: #d8caff25;
-    filter: blur(22px);
+    inset: 0;
+    background: linear-gradient(transparent 50%,rgba(0,0,0,.35));
 }
 
-.portrait span {
-    position: relative;
-    width: 75px;
-    height: 75px;
+.delegate-image span {
+    z-index: 1;
+    width: 85px;
+    height: 85px;
     display: grid;
     place-items: center;
+    border: 1px solid rgba(255,255,255,.4);
     border-radius: 50%;
-    border: 1px solid #ffffff4d;
-    background: #ffffff16;
+    background: rgba(255,255,255,.1);
     backdrop-filter: blur(15px);
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 23px;
+    font-weight: 600;
 }
 
-.card:nth-child(2) .portrait {
-    background: linear-gradient(145deg,#806779,#45344e 62%,#1b1c2a);
+.delegate-card:nth-child(2) .delegate-image {
+    background: radial-gradient(circle at 50% 40%,#967b91,#493849 55%,#171820);
 }
 
-.card:nth-child(3) .portrait {
-    background: linear-gradient(145deg,#62758a,#343f57 62%,#1b1c2a);
+.delegate-card:nth-child(3) .delegate-image {
+    background: radial-gradient(circle at 50% 40%,#778ba2,#39475b 55%,#171820);
 }
 
-.info {
-    padding: 16px;
+.delegate-content {
+    padding: 23px;
 }
 
-.country {
-    font-size: 8px;
-    color: #bcb0ff;
-    font-weight: 800;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-}
-
-.name {
-    font-size: 13px;
-    font-weight: 700;
-    margin: 8px 0 15px;
-}
-
-.card-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.count {
+.delegate-country {
+    color: #bdb1ff;
     font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.delegate-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 10px 0 20px;
+}
+
+.delegate-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,.09);
+    padding-top: 17px;
+}
+
+.vote-count {
+    font-size: 10px;
     color: var(--muted);
 }
 
-.vote {
-    padding: 9px 13px;
-    border: 1px solid #d0c5ff55;
-    border-radius: 30px;
-    background: linear-gradient(115deg,#c9bdff,#e9dfff);
-    color: #211e30;
-    font-size: 8px;
+.vote-button {
+    border: 1px solid rgba(202,191,255,.35);
+    padding: 10px 17px;
+    border-radius: 5px;
+    background: linear-gradient(110deg,#e9e3ff,#b8a9ec);
+    color: #211d30;
+    font-size: 9px;
     font-weight: 800;
     transition: .2s;
 }
 
-.vote:hover {
+.vote-button:hover {
+    transform: translateY(-2px);
     filter: brightness(1.1);
-    transform: scale(1.04);
 }
 
-.vote:disabled {
+.vote-button:disabled {
     opacity: .5;
-    cursor: not-allowed;
-    transform: none;
 }
 
-.note {
-    font-size: 9px;
-    color: #858594;
-    line-height: 1.8;
-    margin: 17px 2px 0;
-}
-
-/* Footer */
+/* FOOTER */
 
 footer {
-    border-top: 1px solid rgba(255,255,255,.09);
-    padding: 23px 0 35px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 30px 0;
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    color: #81818f;
+    color: #797987;
     font-size: 9px;
 }
 
 footer em {
-    color: #d2c9ff;
+    color: #c9c0f4;
 }
 
-/* Toast */
+/* TOAST */
 
 .toast {
     position: fixed;
-    bottom: 24px;
     left: 50%;
-    z-index: 5;
+    bottom: 25px;
     transform: translate(-50%,20px);
     opacity: 0;
     pointer-events: none;
-    padding: 13px 18px;
-    border: 1px solid #ffffff24;
-    border-radius: 40px;
-    background: rgba(27,27,40,.88);
-    backdrop-filter: blur(22px);
+    background: rgba(30,29,43,.94);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--border);
+    padding: 14px 22px;
     font-size: 10px;
-    box-shadow: 0 12px 40px #0008;
-    transition: .25s;
-    white-space: nowrap;
+    z-index: 20;
+    transition: .3s;
 }
 
 .toast.show {
@@ -526,84 +517,94 @@ footer em {
     transform: translate(-50%,0);
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(17px); }
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Responsive */
+/* MOBILE */
 
-@media(max-width:760px) {
-    section { padding: 25px 0 55px; }
+@media(max-width:800px) {
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .nav-links {
+        display: none;
+    }
 
     .hero {
-        min-height: 390px;
-        border-radius: 27px;
+        min-height: 550px;
+    }
+
+    .hero-decoration {
+        right: -120px;
+        opacity: .4;
     }
 
     .delegate-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(2,1fr);
     }
 
-    .portrait {
-        height: 165px;
+    .delegate-image {
+        height: 220px;
     }
 
-    .section-head {
+    .section-heading {
         align-items: start;
         flex-direction: column;
     }
 }
 
-@media(max-width:440px) {
-    .container {
-        width: calc(100% - 28px);
-    }
-
-    header {
+@media(max-width:480px) {
+    .navbar {
         height: 75px;
     }
 
-    .brand-name {
-        font-size: 9px;
+    .version {
+        font-size: 8px;
     }
 
     .hero {
-        padding: 28px 22px;
-        min-height: 375px;
+        min-height: 480px;
+        padding: 35px 0;
     }
 
-    h1 {
-        letter-spacing: -2.5px;
+    .hero h1 {
+        font-size: 51px;
+        letter-spacing: -3px;
     }
 
-    .glass-panel {
-        padding: 13px;
-        border-radius: 23px;
+    .hero-decoration {
+        width: 230px;
+        height: 310px;
+        top: 45%;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: start;
     }
 
     .delegate-grid {
-        gap: 9px;
+        grid-template-columns: 1fr;
     }
 
-    .portrait {
-        height: 135px;
+    .delegate-image {
+        height: 250px;
     }
 
-    .info {
-        padding: 11px;
+    .delegate-content {
+        padding: 18px;
     }
 
-    .name {
-        font-size: 11px;
-    }
-
-    .vote {
-        padding: 8px 9px;
+    .event-bar {
+        padding: 17px;
     }
 
     footer {
         flex-direction: column;
+        gap: 12px;
     }
 }
 </style>
@@ -611,62 +612,68 @@ footer em {
 
 <body>
 
-<div class="ambient one"></div>
-<div class="ambient two"></div>
+<div class="ambient light-one"></div>
+<div class="ambient light-two"></div>
 
 <div class="container">
 
-<header>
-    <div class="brand">
-        <div class="brand-icon">W</div>
+<header class="navbar">
 
-        <div class="brand-name">
+    <div class="logo">
+        <div class="logo-symbol">W</div>
+
+        <div class="logo-text">
             WORLDWIDE
             <small>PAGEANT VOTINGS</small>
         </div>
     </div>
 
-    <div class="version">V.0.0.1</div>
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#voting">Voting</a>
+    </nav>
+
+    <div class="nav-right">
+        <div class="version">V.0.0.1</div>
+    </div>
+
 </header>
 
-<main>
+<!-- SECTION 01 -->
 
-<!-- SECTION 01: FEATURED EVENT -->
+<section class="hero" id="home">
 
-<section id="home">
+    <div class="hero-light"></div>
+    <div class="hero-decoration"></div>
 
-    <div class="hero">
+    <div class="hero-content">
 
-        <div class="hero-content">
+        <div class="hero-label">
+            THE WORLD IS WATCHING
+        </div>
 
-            <div class="kicker">
-                The world is watching
-            </div>
+        <h1>
+            A world of<br>
+            <span>possibilities.</span>
+        </h1>
 
-            <h1>
-                Your vote.<br>
-                Their moment.
-            </h1>
+        <p class="hero-description">
+            Celebrating extraordinary individuals and
+            unforgettable moments. Discover the world
+            of pageantry and make your voice count.
+        </p>
 
-            <p>
-                Celebrate confidence, beauty, and excellence.
-                Discover remarkable delegates and support
-                the one who inspires you.
-            </p>
+        <div class="hero-buttons">
 
-            <div class="actions">
+            <button class="button-primary"
+                onclick="document.querySelector('#voting').scrollIntoView({behavior:'smooth'})">
+                EXPLORE VOTING &nbsp; ↗
+            </button>
 
-                <button class="btn primary"
-                    onclick="document.querySelector('#voting').scrollIntoView({behavior:'smooth'})">
-                    Explore voting ↗
-                </button>
-
-                <button class="btn secondary"
-                    onclick="showToast('Welcome to Worldwide Pageant Votings.')">
-                    Discover more
-                </button>
-
-            </div>
+            <button class="button-secondary"
+                onclick="showToast('Welcome to Worldwide Pageant Votings.')">
+                DISCOVER
+            </button>
 
         </div>
 
@@ -674,183 +681,166 @@ footer em {
 
 </section>
 
-<!-- SECTION 02: VOTING ROOM -->
+<!-- SECTION 02 -->
 
-<section id="voting">
+<section class="section" id="voting">
 
-    <div class="section-head">
+    <div class="section-heading">
 
         <div>
-            <div class="index">
-                02 / THE VOTING ROOM
+            <div class="section-number">
+                02 — OFFICIAL VOTING
             </div>
 
-            <h2>Choose your favorite.</h2>
+            <h2>The People's Choice.</h2>
         </div>
 
-        <div class="subcopy">
-            Meet the delegates and show your support.
-            Every delegate has a story worth celebrating.
-        </div>
-
-    </div>
-
-    <div class="glass-panel">
-
-        <div class="event-head">
-
-            <div>
-                <div class="event-name">
-                    Worldwide Pageant — Demo Event
-                </div>
-
-                <div class="event-note">
-                    Official audience voting experience
-                </div>
-            </div>
-
-            <div class="open">
-                <i></i>
-                VOTING OPEN
-            </div>
-
-        </div>
-
-        <div class="delegate-grid">
-
-            <article class="card" data-id="1">
-
-                <div class="portrait">
-                    <span>01</span>
-                </div>
-
-                <div class="info">
-
-                    <div class="country">Philippines</div>
-
-                    <div class="name">
-                        Delegate One
-                    </div>
-
-                    <div class="card-bottom">
-
-                        <span class="count">
-                            <b class="number">0</b> votes
-                        </span>
-
-                        <button class="vote" onclick="vote(this)">
-                            VOTE
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-            <article class="card" data-id="2">
-
-                <div class="portrait">
-                    <span>02</span>
-                </div>
-
-                <div class="info">
-
-                    <div class="country">Thailand</div>
-
-                    <div class="name">
-                        Delegate Two
-                    </div>
-
-                    <div class="card-bottom">
-
-                        <span class="count">
-                            <b class="number">0</b> votes
-                        </span>
-
-                        <button class="vote" onclick="vote(this)">
-                            VOTE
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-            <article class="card" data-id="3">
-
-                <div class="portrait">
-                    <span>03</span>
-                </div>
-
-                <div class="info">
-
-                    <div class="country">Brazil</div>
-
-                    <div class="name">
-                        Delegate Three
-                    </div>
-
-                    <div class="card-bottom">
-
-                        <span class="count">
-                            <b class="number">0</b> votes
-                        </span>
-
-                        <button class="vote" onclick="vote(this)">
-                            VOTE
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </article>
-
-        </div>
-
-        <p class="note">
-            Preview only: votes are saved in this browser and
-            are not secure or shared between visitors.
-            A real public voting event needs server-side validation
-            and a database.
+        <p>
+            Your voice matters. Explore the delegates,
+            discover their stories, and support your
+            favorite candidate.
         </p>
 
     </div>
 
+    <div class="event-bar">
+
+        <div>
+            <div class="event-title">
+                Worldwide Pageant — Demo Event
+            </div>
+
+            <div class="event-subtitle">
+                Official audience voting experience
+            </div>
+        </div>
+
+        <div class="event-status">
+            <i></i> VOTING OPEN
+        </div>
+
+    </div>
+
+    <div class="delegate-grid">
+
+        <article class="delegate-card" data-id="1">
+
+            <div class="delegate-image">
+                <span>01</span>
+            </div>
+
+            <div class="delegate-content">
+
+                <div class="delegate-country">
+                    PHILIPPINES
+                </div>
+
+                <div class="delegate-name">
+                    Delegate One
+                </div>
+
+                <div class="delegate-footer">
+
+                    <span class="vote-count">
+                        <b class="number">0</b> votes
+                    </span>
+
+                    <button class="vote-button" onclick="vote(this)">
+                        VOTE NOW ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <article class="delegate-card" data-id="2">
+
+            <div class="delegate-image">
+                <span>02</span>
+            </div>
+
+            <div class="delegate-content">
+
+                <div class="delegate-country">
+                    THAILAND
+                </div>
+
+                <div class="delegate-name">
+                    Delegate Two
+                </div>
+
+                <div class="delegate-footer">
+
+                    <span class="vote-count">
+                        <b class="number">0</b> votes
+                    </span>
+
+                    <button class="vote-button" onclick="vote(this)">
+                        VOTE NOW ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        <article class="delegate-card" data-id="3">
+
+            <div class="delegate-image">
+                <span>03</span>
+            </div>
+
+            <div class="delegate-content">
+
+                <div class="delegate-country">
+                    BRAZIL
+                </div>
+
+                <div class="delegate-name">
+                    Delegate Three
+                </div>
+
+                <div class="delegate-footer">
+
+                    <span class="vote-count">
+                        <b class="number">0</b> votes
+                    </span>
+
+                    <button class="vote-button" onclick="vote(this)">
+                        VOTE NOW ↗
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
 </section>
 
-</main>
-
 <footer>
-
-    <span>
-        © 2026 Worldwide Pageant Votings
-    </span>
-
-    <span>
-        <em>Made by, Fushianggg</em>
-    </span>
-
+    <span>© 2026 Worldwide Pageant Votings</span>
+    <span><em>Made by, Fushianggg</em></span>
 </footer>
 
 </div>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast"></div>
 
 <script>
 
-const STORAGE_KEY = "wpv_preview_votes_v001";
-
+const STORAGE_KEY = "worldwide_pageant_demo_votes";
 let lastVote = 0;
 let toastTimer;
 
 function getVotes() {
     try {
-        return JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "{}"
-        );
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     } catch {
         return {};
     }
@@ -860,11 +850,9 @@ function renderVotes() {
 
     const votes = getVotes();
 
-    document.querySelectorAll(".card").forEach(card => {
+    document.querySelectorAll(".delegate-card").forEach(card => {
 
-        const count = Number(
-            votes[card.dataset.id] || 0
-        );
+        const count = Number(votes[card.dataset.id] || 0);
 
         card.querySelector(".number").textContent =
             count.toLocaleString();
@@ -882,24 +870,17 @@ function vote(button) {
         return;
     }
 
-    const card = button.closest(".card");
+    const card = button.closest(".delegate-card");
     const votes = getVotes();
     const id = card.dataset.id;
 
     votes[id] = Number(votes[id] || 0) + 1;
 
     try {
-
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(votes)
-        );
-
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(votes));
     } catch {
-
-        showToast("Unable to save this preview vote.");
+        showToast("Unable to save your preview vote.");
         return;
-
     }
 
     lastVote = now;
@@ -912,10 +893,8 @@ function vote(button) {
     showToast("Your preview vote has been counted.");
 
     setTimeout(() => {
-
         button.disabled = false;
-        button.textContent = "VOTE";
-
+        button.textContent = "VOTE NOW ↗";
     }, 3000);
 
 }
@@ -930,10 +909,8 @@ function showToast(message) {
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(() => {
-
         toast.classList.remove("show");
-
-    }, 2300);
+    }, 2500);
 
 }
 
